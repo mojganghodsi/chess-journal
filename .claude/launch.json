@@ -1,0 +1,33 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "import-prototype",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8123",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/mojganghodsi/Documents/chess-journal/docs/initiatives/chess-journal/prototype"
+      ],
+      "port": 8123
+    },
+    {
+      "name": "three-designs",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8124",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/mojganghodsi/Documents/chess-journal/docs/initiatives/chess-journal/prototypes"
+      ],
+      "port": 8124
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chess Journal prototype</title>
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#1c2420;--mute:#5b675f;--line:#d8ddd8;--acc:#1f6b4a;--accink:#fff;--bad:#a32d22;--soft:#e8f0eb}
+@media(prefers-color-scheme:dark){:root{--bg:#141916;--card:#1d2420;--ink:#e9eeea;--mute:#a3afa7;--line:#354039;--acc:#7fcfa6;--accink:#0e1a14;--bad:#ff9d90;--soft:#26332c}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.note{background:var(--soft);padding:8px 16px;font-size:14px;text-align:center}
+main,header{max-width:760px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:20px;margin:0}h2{font-size:18px;margin:0 0 12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+fieldset{border:0;padding:0;margin:0 0 16px}legend,.lab{font-weight:600;display:block;margin-bottom:6px;padding:0}
+.seg{display:flex;gap:8px}.seg label{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer}
+.seg label:has(:checked){border-color:var(--acc);background:var(--soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input[type=text],select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--mute);border-radius:8px;padding:10px 12px;min-height:44px}
+input[type=text]{flex:1;min-width:180px}
+button{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.p{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}button.d{color:var(--bad);border-color:var(--bad)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mute{color:var(--mute);font-size:14px}.err{color:var(--bad)}#msg{min-height:24px;margin:12px 0 0}
+ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer}li summary{display:flex;justify-content:space-between;gap:12px}li summary span:first-child{overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:12px;border-radius:8px;font-size:13px;max-height:280px;overflow:auto}
+.acct{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#rev section,#pra section{padding:16px}.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}@media(min-width:900px){main:has(#rev:not([hidden]),#pra:not([hidden])){max-width:1080px}.wrap{grid-template-columns:minmax(0,560px) minmax(0,1fr)}}
+.bd{display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));aspect-ratio:1;max-width:min(100%,70vh);border-radius:6px;overflow:hidden;user-select:none;container-type:inline-size}
+.sq{position:relative;display:grid;place-items:center;min-height:0;min-width:0;padding:0;border:0;border-radius:0;overflow:hidden}.lt{background:#e9e2cf;color:#46553f}.dk{background:#7d9a78;color:#17201a}
+.pc{font-size:10.5cqw;line-height:1;font-family:"Apple Symbols","Segoe UI Symbol","Noto Sans Symbols 2",sans-serif}.pc.w{color:#fff;-webkit-text-stroke:.35cqw #1b1b1b;paint-order:stroke fill}.pc.b{color:#161616}
+.sq i{position:absolute;font:600 11px system-ui;opacity:.8}.fl{right:3px;bottom:1px}.rk{left:3px;top:1px}
+.pl{box-shadow:inset 0 0 0 4px #d49a1c}.be{box-shadow:inset 0 0 0 4px #1257b8}.se{box-shadow:inset 0 0 0 5px #111}.sq:focus-visible{outline:3px solid #000;outline-offset:-5px}
+.nav{display:flex;gap:8px;margin:12px 0}.nav button{flex:1}
+.mvs{max-height:150px;overflow:auto;display:flex;flex-wrap:wrap;gap:2px;border-top:1px solid var(--line);padding-top:8px;position:relative}.mv{border:1px solid transparent;min-height:32px;padding:2px 7px;background:none}.mv[aria-current]{background:var(--soft);border-color:var(--acc);font-weight:700}
+.mv.mistake,.mv.blunder{text-decoration:underline;font-weight:600}.mv.op{font-style:italic;font-weight:400}
+.er{display:block;width:100%;text-align:left;margin:0 0 6px}.er.blunder,.why.blunder{border-left:5px solid var(--bad)}.er.mistake,.why.mistake{border-left:5px solid #c9871a}
+.why{background:var(--soft);border-radius:8px;padding:12px;display:grid;gap:10px;justify-items:start}.why p{margin:0}.why details{width:100%}.why .row{margin:8px 0}
+button.on{border-color:var(--acc);background:var(--card);font-weight:600}textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--mute);border-radius:8px;padding:8px}h3{font-size:16px;margin:16px 0 8px}h3:first-child{margin-top:0}
+li .row{margin-top:8px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);max-width:440px;padding:20px}dialog::backdrop{background:#0008}
+/* phone first */
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+button,.seg label,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.note{font-size:12px;padding:3px 12px}header{padding:10px 16px}main{padding:0 12px 12px}section{padding:16px;margin-bottom:12px}
+#u{width:100%}.big{width:100%;min-height:48px;margin-top:12px}.col{display:grid;gap:8px}.fill button{flex:1}
+#sm{width:100%}#msg:not(:empty){margin:12px 0;padding:12px;border-radius:8px;background:var(--soft)}#msg:empty{min-height:0;margin:0}#msg strong{display:block;font-size:28px;line-height:1.2}#msg .row{margin-top:10px}
+#tabs{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#tabs button{border:0;border-radius:0;min-height:60px;padding:0 4px;background:none;font-size:15px;border-top:3px solid transparent}#tabs [aria-current]{color:var(--acc);font-weight:700;border-color:var(--acc)}
+#rev section.play,#pra section.play{padding:0;border:0;background:none}.play .bd{border-radius:0;margin:0 -12px;max-width:none}.top{display:flex;gap:12px;align-items:center;margin:0 0 8px}.top h2{font-size:16px;margin:0}.top p{margin:0}
+.nav{margin:8px 0}.nav button{min-height:48px}.nav #r4{flex:2}#ri p:first-child{margin:4px 0 10px}.why{margin-bottom:12px}
+.mov{touch-action:none}.mov .sq{cursor:pointer}.pc{pointer-events:none}.lift .pc{opacity:.3}.dot::after{content:"";position:absolute;width:26%;aspect-ratio:1;border-radius:50%;background:#1257b8;opacity:.6}.dot.cap::after{width:84%;background:none;border:4px solid #1257b8}
+#ghost.w{-webkit-text-stroke:1.5px #1b1b1b}
+#ghost{position:fixed;z-index:9;pointer-events:none;transform:translate(-50%,-70%) scale(1.5);container-type:normal}
+@media(min-width:900px){body{padding-bottom:0}header{max-width:1080px}#tabs{position:static;border:0;background:none;gap:4px}#tabs button{min-height:44px;padding:0 14px}main{padding:0 16px 16px}.play .bd{margin:0;border-radius:6px;max-width:min(100%,72vh)}}
+</style></head><body>
+<div class="note">Prototype: simulated sign-in, real games</div>
+<header><h1>Chess Journal</h1><nav id="tabs" aria-label="Main" hidden><button data-v="home">Home</button><button data-v="games">Games</button><button data-v="pra">Practise</button><button data-v="acc">Account</button></nav></header>
+<main>
+<section id="signin"><h2>Sign in to your journal</h2><p>Your games and notes are private, so the journal opens only after sign-in.</p><button class="p big" id="in">Sign in (simulated)</button></section>
+<div id="app" hidden>
+<div id="home">
+<section id="prs" hidden><h2>Practise</h2><p id="pc"></p><button class="p big" id="ps">Start practising</button></section>
+<section><h2>Import your games</h2>
+<form id="f"><fieldset><legend>Where do you play?</legend><div class="seg">
+<label><input type="radio" name="pf" value="chesscom" checked> Chess.com</label><label><input type="radio" name="pf" value="lichess"> Lichess</label></div></fieldset>
+<label class="lab" for="u">Username</label><input type="text" id="u" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30" enterkeyhint="go"><button class="p big" id="go">Import games</button>
+<p class="mute">Public games from the last 3 months, up to 200. No password needed.</p></form>
+<div id="msg" role="status" aria-live="polite"></div>
+<button id="sm">Try a sample game</button></section>
+<section id="accs" hidden><h2>Linked accounts</h2><ul id="al"></ul></section>
+</div>
+<div id="games" hidden><section id="nog"><h2>No games yet</h2><p>Import your games from Home, then choose one here to review.</p></section>
+<section id="gs" hidden><div class="acct"><h2 id="gc"></h2><select id="flt" aria-label="Which games to show"></select></div><ul id="gl"></ul><button class="big" id="more" hidden>Show more</button></section></div>
+<div id="rev" hidden><section class="play"><div class="top"><button class="back">Back</button><div><h2 id="rt"></h2><p class="mute" id="rs"></p></div></div><div class="wrap">
+<div><div class="bd" id="rb" role="img" aria-label="Chess board. The moves are listed below."></div><div class="nav"><button id="r1" aria-label="Previous move">&lt;</button><button id="r2" aria-label="Next move">&gt;</button><button class="p" id="r4">Next mistake</button></div></div>
+<div><div id="ri" aria-live="polite"></div><div id="rl"></div><h3>All moves</h3><div class="mvs" id="rm"></div></div></div></section></div>
+<div id="pra" hidden><section class="play"><div class="top"><h2 id="pt"></h2></div><div class="wrap"><div><div class="bd mov" id="pb" role="group" aria-label="Chess board. Choose a piece, then a square."></div></div>
+<div><div id="pi" aria-live="polite"></div><div class="row fill" id="px"></div></div></div></section></div>
+<div id="acc" hidden><section><h2>Your data</h2><div class="col"><button id="xp">Export games (PGN)</button><button id="xj">Export journal (JSON)</button><button class="d" id="del">Delete journal</button></div></section><section><button class="big" id="out">Sign out</button></section></div>
+</div></main>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p id="dp"></p><div class="row" id="db"></div></dialog>
+<script src="chess.js"></script>
+<script>
+const $=i=>document.getElementById(i),KEY='cj-proto',NAME={chesscom:'Chess.com',lichess:'Lichess'},MAX=200;
+let S=JSON.parse(localStorage.getItem(KEY)||'{"accounts":[],"games":[]}'),shown=20,busy=false,pick='';
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'err':''};
+const found=(n,label,ready)=>{$('msg').className='';$('msg').replaceChildren(el('strong',{textContent:n}),label,el('div',{className:'mute',textContent:ready?`${ready} already analysed and ready to review.`:'None are analysed yet. You can still replay them.'}),el('div',{className:'row fill'},el('button',{type:'button',textContent:'Choose a game',onclick:()=>view('games')})))};
+const since=()=>{const d=new Date();d.setMonth(d.getMonth()-3);return +d};
+const fail=(m)=>Object.assign(new Error(m),{user:true});
+function check(r,pf,u){if(r.status===404)throw fail(`No ${NAME[pf]} player called "${u}" was found. Check the spelling and the platform.`);
+ if(r.status===429)throw fail(`${NAME[pf]} is asking us to slow down. Wait a minute, then try again.`);
+ if(!r.ok)throw fail(`${NAME[pf]} is not responding properly (${r.status}). Your saved games are safe; try again later.`)}
+async function chesscom(u,tick){const b='https://api.chess.com/pub/player/'+encodeURIComponent(u.toLowerCase());
+ let r=await fetch(b+'/games/archives');check(r,'chesscom',u);const from=since(),out=[];
+ const f=new Date(from),lim=f.getUTCFullYear()*100+f.getUTCMonth()+1;
+ for(const a of (await r.json()).archives.reverse()){const[y,m]=a.split('/').slice(-2);if(+y*100+ +m<lim||out.length>=MAX)break;
+  r=await fetch(a);check(r,'chesscom',u);
+  for(const g of (await r.json()).games.reverse()){if(out.length>=MAX||g.end_time*1000<from)break;if(!g.pgn)continue;
+   const w=g.white.username.toLowerCase()===u.toLowerCase(),me=w?g.white:g.black,op=w?g.black:g.white;
+   const res=me.result==='win'?'Won':op.result==='win'?'Lost':'Drew';
+   out.push({id:'chesscom:'+g.uuid,pf:'chesscom',user:u.toLowerCase(),t:g.end_time*1000,opp:op.username,oppR:op.rating,color:w?'White':'Black',res,speed:g.time_class,std:g.rules==='chess',url:g.url,pgn:g.pgn})}
+  tick(out.length)}
+ return out}
+const lgame=(g,u)=>{const P=g.players,w=P.white.user?.name.toLowerCase()===u.toLowerCase(),op=w?P.black:P.white;
+ return{id:'lichess:'+g.id,pf:'lichess',user:u.toLowerCase(),t:g.lastMoveAt,opp:op.user?.name||(op.aiLevel?'Computer level '+op.aiLevel:'Anonymous'),oppR:op.rating,color:w?'White':'Black',res:!g.winner?'Drew':(g.winner==='white')===w?'Won':'Lost',speed:g.speed,std:g.variant==='standard',url:'https://lichess.org/'+g.id,pgn:g.pgn,clk:g.clocks,
+ an:g.analysis?.map(a=>[a.eval??null,a.mate??null,a.variation])}};
+async function lichess(u,tick,extra={}){const q=new URLSearchParams({max:MAX,since:since(),pgnInJson:true,clocks:true,evals:true,opening:true,...extra});
+ const r=await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(u)}?${q}`,{headers:{Accept:'application/x-ndjson'}});check(r,'lichess',u);
+ const out=[],rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+ const add=l=>{if(l.trim())out.push(lgame(JSON.parse(l),u))};
+ for(;;){const{done,value}=await rd.read();buf+=done?dec.decode():dec.decode(value,{stream:true});const p=buf.split('\n');buf=p.pop();p.forEach(add);tick(out.length);if(done){add(buf);break}}
+ return out}
+async function load(pf,u){if(busy)return;busy=true;$('go').disabled=true;say(`Importing from ${NAME[pf]}…`);
+ try{const t0=performance.now(),g=await({chesscom,lichess})[pf](u,n=>say(`Importing from ${NAME[pf]}… ${n} games found so far`));
+  if(pf==='lichess'&&!g.some(x=>x.an)){say('Looking for games that already have analysis…');const ids=new Set(g.map(x=>x.id));g.push(...(await lichess(u,()=>{},{analysed:true,max:20,since:1356998400070})).filter(x=>!ids.has(x.id)))}
+  for(const x of g){const o=S.games.find(y=>y.id===x.id);if(o&&x.an&&!o.an){o.an=x.an;o.clk=x.clk}}
+  const have=new Set(S.games.map(x=>x.id)),fresh=g.filter(x=>!have.has(x.id));
+  S.games=[...S.games,...fresh].sort((a,b)=>b.t-a.t);
+  let a=S.accounts.find(x=>x.pf===pf&&x.user===u.toLowerCase());const had=!!a;if(!a)S.accounts.push(a={pf,user:u.toLowerCase(),name:u});a.last=Date.now();save();draw();
+  window.lastFetch={count:g.length,fresh:fresh.length,sec:+((performance.now()-t0)/1000).toFixed(1)};
+  if(!g.length)say(`${u} is linked, but has no public games in the last 3 months.`);else if(!fresh.length)say('You are up to date. No new games.');else found(fresh.length,`${had?'new ':''}game${fresh.length>1?'s':''} found on ${NAME[pf]}`,fresh.filter(x=>x.an&&canReplay(x)).length)}
+ catch(e){console.warn(e);say(e.user?e.message:`Could not reach ${NAME[pf]}. Check your connection and try again. Your saved games are safe.`,true)}
+ busy=false;$('go').disabled=false}
+function draw(){
+ $('accs').hidden=!S.accounts.length;$('al').replaceChildren(...S.accounts.map(a=>{const n=S.games.filter(g=>g.pf===a.pf&&g.user===a.user).length;
+  return el('li',{className:'acct'},el('div',{},el('strong',{textContent:a.name}),` on ${NAME[a.pf]}`,el('div',{className:'mute',textContent:`${n} games. Last fetched ${new Date(a.last).toLocaleString()}`})),
+  el('div',{className:'row'},el('button',{textContent:'Check for new games',onclick:()=>load(a.pf,a.name)}),el('button',{textContent:'Unlink',ariaLabel:`Unlink ${a.name} on ${NAME[a.pf]}`,onclick:()=>unlink(a)})))}));
+ const ready=S.games.filter(g=>g.an&&canReplay(g)).length,f=pick||(ready?'ready':'all'),sp=[...new Set(S.games.map(g=>g.speed))];
+ $('flt').replaceChildren(el('option',{value:'ready',textContent:`Mistakes marked (${ready})`}),el('option',{value:'all',textContent:'All games'}),...sp.map(s=>el('option',{value:s,textContent:s})));$('flt').value=sp.includes(f)||(f==='ready'&&ready)?f:'all';const Q=queue();$('prs').hidden=!Q.all.length;$('pc').textContent=Q.fresh.length?`${Q.fresh.length} of your own mistakes to retry, newest game first.${Q.due.length?` ${Q.due.length} repeats are due.`:''}`:Q.due.length?`${Q.due.length} repeats are due.`:'You are caught up. You can still practise as much as you like.';
+ const G=S.games.filter(g=>$('flt').value==='all'||($('flt').value==='ready'&&g.an&&canReplay(g))||g.speed===$('flt').value);
+ $('gs').hidden=!S.games.length;$('nog').hidden=!!S.games.length;$('gc').textContent=`${G.length} game${G.length===1?'':'s'}`;$('more').hidden=G.length<=shown;
+ $('gl').replaceChildren(...G.slice(0,shown).map(g=>el('li',{},el('details',{},el('summary',{},el('span',{},el('strong',{textContent:g.res}),` as ${g.color} against ${g.opp}${g.oppR?` (${g.oppR})`:''}`,el('div',{className:'mute',textContent:`${NAME[g.pf]}, ${g.speed}, ${new Date(g.t).toLocaleDateString()}`})),el('span',{className:'mute',textContent:!g.std?'Variant, not analysed':!canReplay(g)?'No moves':!g.an?'Waiting for analysis':(n=>`${n} mistake${n===1?'':'s'}`)(errors(g).filter(e=>e.mine).length)})),
+  el('pre',{textContent:g.pgn,tabIndex:0}),el('a',{href:g.url,target:'_blank',rel:'noopener noreferrer',textContent:`Open on ${NAME[g.pf]}`,style:'color:var(--acc)'})),canReplay(g)?el('div',{className:'row'},el('button',{textContent:g.an?'Review game':'Replay game',ariaLabel:`${g.an?'Review':'Replay'} game against ${g.opp}`,onclick:()=>openReview(g.id)})):'')));
+ for(const b of['xp','xj','del'])$(b).disabled=!S.games.length&&!S.accounts.length}
+function ask(t,p,btns){$('dt').textContent=t;$('dp').textContent=p;$('db').replaceChildren(...btns.map(([l,c,fn])=>el('button',{textContent:l,className:c,onclick:()=>{$('dlg').close();fn&&fn()}})));$('dlg').showModal()}
+const drop=a=>{S.accounts=S.accounts.filter(x=>x!==a)};
+function unlink(a){ask(`Unlink ${a.name} on ${NAME[a.pf]}?`,'No new games will be fetched. What should happen to the games already in your journal?',[['Keep games','p',()=>{drop(a);save();draw();say('Account unlinked. Its games were kept.')}],['Remove games','d',()=>{drop(a);S.games=S.games.filter(g=>!(g.pf===a.pf&&g.user===a.user));save();draw();say('Account unlinked and its games removed.')}],['Cancel','']])}
+const dl=(n,t,m)=>{const u=URL.createObjectURL(new Blob([t],{type:m}));el('a',{href:u,download:n}).click();setTimeout(()=>URL.revokeObjectURL(u),1e3)};
+$('xp').onclick=()=>dl('chess-journal.pgn',S.games.map(g=>g.pgn.trim()).join('\n\n')+'\n','application/x-chess-pgn');
+$('xj').onclick=()=>dl('chess-journal.json',JSON.stringify({...S,mistakes:S.games.filter(g=>g.an&&canReplay(g)).flatMap(errors)},null,1),'application/json');
+$('del').onclick=()=>ask('Delete your whole journal?',`This removes ${S.games.length} games and all linked accounts. It cannot be undone. Your games on Chess.com and Lichess are not affected.`,[['Delete journal','d',()=>{S={accounts:[],games:[],notes:{},attempts:[],repeat:{}};localStorage.removeItem(KEY);draw();say('Your journal was deleted.')}],['Cancel','']]);
+$('f').onsubmit=e=>{e.preventDefault();const u=$('u').value.trim();if(!/^[\w-]{2,30}$/.test(u)){say('Enter your username: letters, numbers, - or _ only.',true);$('u').focus();return}load(new FormData($('f')).get('pf'),u)};
+$('flt').onchange=()=>{pick=$('flt').value;shown=20;draw()};$('more').onclick=()=>{shown+=20;draw()};
+const auth=on=>{sessionStorage.setItem('cj-in',on?'1':'');$('signin').hidden=on;$('app').hidden=!on;$('tabs').hidden=!on;if(on)view('home');else{$('gl').replaceChildren();$('al').replaceChildren();say('')}};
+$('in').onclick=()=>auth(true);$('out').onclick=()=>auth(false);</script>
+<script src="review.js"></script>
+<script>auth(!!sessionStorage.getItem('cj-in'));</script></body></html>
