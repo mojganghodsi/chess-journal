@@ -1,4 +1,9 @@
 # Product & design framework
+
+[![Live demo](https://img.shields.io/badge/live%20demo-three%20designs-brightgreen)](https://mojganghodsi.github.io/chess-journal/initiatives/chess-journal/prototypes/)
+![Visitors](https://visitor-badge.laobi.icu/badge?page_id=mojganghodsi.chess-journal)
+![Version](https://img.shields.io/badge/version-0.1-blue)
+
 Version 0.1 — portable starter
 
 A human-led workflow for turning a vague idea into an approved product and technical specification. The main conversation owns decisions and routes work. Specialist agents are optional delegates, not approval authorities.
