@@ -1,7 +1,7 @@
 # Product & design framework
 
 [![Live demo](https://img.shields.io/badge/live%20demo-three%20designs-brightgreen)](https://mojganghodsi.github.io/chess-journal/initiatives/chess-journal/prototypes/)
-![Visitors](https://visitor-badge.laobi.icu/badge?page_id=mojganghodsi.chess-journal)
+![Views](https://visitor-badge.laobi.icu/badge?page_id=mojganghodsi.chess-journal.views&left_text=views)
 ![Version](https://img.shields.io/badge/version-0.1-blue)
 
 Version 0.1 — portable starter
