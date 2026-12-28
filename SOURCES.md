@@ -1,5 +1,5 @@
 # Provenance
-The following selected upstream ideas informed the local standalone adaptations. Upstream files are not included verbatim; source links are provided for comparison and future updates. The prototype playbook has been recast as a local skill. The two Pstack principles have shortened local names. No claims are made about compatibility with every upstream tool or dependency.
+The following selected upstream ideas informed the local standalone adaptations. Except for `performance-optimization`, which is copied from upstream, these skills are rewritten rather than included verbatim. Source links are provided for comparison and future updates. Upstream license notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The prototype playbook has been recast as a local skill. The two Pstack principles have shortened local names. No claims are made about compatibility with every upstream tool or dependency.
 
 | Local skill | Upstream source |
 | --- | --- |
@@ -15,3 +15,4 @@ The following selected upstream ideas informed the local standalone adaptations.
 | api-and-interface-design | [api-and-interface-design](https://github.com/addyosmani/agent-skills/blob/main/skills/api-and-interface-design/SKILL.md) |
 | model-the-domain | [principle-model-the-domain](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-model-the-domain/SKILL.md) |
 | documentation-and-adrs | [documentation-and-adrs](https://github.com/addyosmani/agent-skills/blob/main/skills/documentation-and-adrs/SKILL.md) |
+| performance-optimization (copied) | [performance-optimization](https://github.com/addyosmani/agent-skills/blob/main/skills/performance-optimization/SKILL.md) |

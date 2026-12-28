@@ -3,6 +3,7 @@
 [![Live demo](https://img.shields.io/badge/live%20demo-three%20designs-brightgreen)](https://mojganghodsi.github.io/chess-journal/initiatives/chess-journal/prototypes/)
 ![Views](https://visitor-badge.laobi.icu/badge?page_id=mojganghodsi.chess-journal.views&left_text=views)
 ![Version](https://img.shields.io/badge/version-0.1-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Version 0.1 — portable starter
 
