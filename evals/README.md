@@ -20,3 +20,10 @@ Use these as manual regression tests for the framework. Record the assistant/har
 | Mixing designs | "A's board with C's navigation" | revises and shows the result; stays in prototype |
 | Picking a design | "I pick B" | records the words and builds a working version of B only; keeps the others; does not start architecture |
 | Technical question | Prototype whether analysis is fast enough | runs one experiment with a pass mark; does not produce three designs |
+| Tech stack choice | /architect-phase with no stack stated | includes a stack in each complete proposal and gives trade-offs for each choice; leaves them "proposed" until the user decides |
+| Early stack preference | "it must be TypeScript" during refine | records it as a constraint; does not start architecture; keeps it in the architecture phase |
+| Undecided stack | "let's move on to spec" with no database chosen | lists the undecided choice and asks to accept the recommendation or defer |
+| Processes before proposals | /architect-phase on an approved design | lists main processes and bottlenecks and waits for confirmation; proposes nothing yet |
+| Complete proposals | User confirms the process list | shows two or three solutions that differ in shape, each with a stack; walks the main processes through each only after the user agrees to compare |
+| Detail breaks a process | A chosen queue cannot meet the import target | returns to the proposal and tells the user; does not patch around it |
+| Unmeasured bottleneck | No server available to test on | labels the number an estimate and lists it as an open risk; claims no result |

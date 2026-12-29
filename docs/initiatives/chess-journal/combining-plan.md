@@ -1,6 +1,6 @@
 # Combining the two folders
 
-Status: **PROPOSED, not approved.** 2026-12-29. Both folders were only compared; nothing was moved.
+Status: **Approved by the owner on 2026-12-29 ("Save and combine").** Steps 1 to 3 done; step 4, the owner's review, is open. The main folder is unchanged.
 
 - **Main folder:** `chess-journal`, branch `main`, with uncommitted work from other sessions (last change 29 December, 17:58).
 - **This folder:** the worktree of this session, branch `claude/architecture-phase-restart-f0a9be`, also uncommitted. It started two commits before the current `main`.

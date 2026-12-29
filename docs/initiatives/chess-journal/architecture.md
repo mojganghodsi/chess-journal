@@ -1,8 +1,8 @@
 # Architecture
 
-Status: DRAFT, round 25, 2026-12-29. Step 1 (Understand, below) accepted by the owner on 2026-12-29. Step 2 accepted the same day. Step 3 ended with the owner choosing **proposal C** ([ADR-8](adrs/008-journal-on-the-phone.md)). **Now in step 4 of 5: Go into detail**, between parts 2 and 3. Part 1, [syncing](sync-design.md), and part 2, analysis, are accepted. See [architecture-proposals.md](architecture-proposals.md).
+Status: DRAFT, round 26, 2026-12-29. Step 1 (Understand, below) accepted by the owner on 2026-12-29. Step 2 accepted the same day. Step 3 ended with the owner choosing **proposal C** ([ADR-11](adrs/011-journal-on-the-phone.md)). **Now in step 4 of 5: Go into detail**, between parts 2 and 3. Part 1, [syncing](sync-design.md), and part 2, analysis, are accepted. See [architecture-proposals.md](architecture-proposals.md).
 
-Inputs: [requirements.md](requirements.md), [design-decision.md](design-decision.md) (design A). The earlier one-player design is kept in [architecture-round-3.md](architecture-round-3.md) and enters step 2 as one of the proposals.
+Inputs: [requirements.md](requirements.md), [design-decision.md](design-decision.md) (design A). The earlier one-player design is kept in [architecture-round-3.md](architecture-round-3.md) and was proposal A in step 2.
 
 ## Questions for the owner (answered 2026-12-29)
 
@@ -19,7 +19,7 @@ The owner accepted the suggestions: invitation only, growing to about 100 users;
 
 TypeScript, SQLite, Coolify, Node.js with Hono, and an installable web app. Earlier decisions also stand: self-hosted Stockfish 19, design A, phone first, original PGN kept, optional notes, unlimited puzzles, no coach in the first version.
 
-These are constraints for every proposal. Also decided: one central database with a copy on the device ([ADR-7](adrs/007-central-database-device-copy.md)). Work is divided as in [ADR-8](adrs/008-journal-on-the-phone.md).
+These are constraints for every proposal. Also decided: one central database with a copy on the device ([ADR-10](adrs/010-central-database-device-copy.md)). Work is divided as in [ADR-11](adrs/011-journal-on-the-phone.md).
 
 ## Confirmed by the owner (2026-12-29)
 
@@ -101,7 +101,7 @@ Found by reading it against the processes above. For step 2, not fixed here.
 
 ## Requirement changes (applied 2026-12-29 as requirements revision 4)
 
-RI-1 to RI-10 concern chess definitions and are unaffected by the number of users. They stay open in [architecture-round-3.md](architecture-round-3.md) and return in step 4.
+RI-1 to RI-10 concern chess definitions and are unaffected by the number of users. The owner agreed them on 2026-12-28; see [architecture-round-3.md](architecture-round-3.md). RI-11 to RI-17 below are this document's own and differ from RI-11 to RI-13 there.
 
 | ID | Now | Proposed |
 | --- | --- | --- |
@@ -147,10 +147,10 @@ If Q1 is "anyone who signs up", more is needed: proof that a player owns a linke
 | 1. [Syncing](sync-design.md) | Accepted by the owner, 2026-12-29 |
 | 2. Analysis: speed test, two passes, categories, re-analysis after an engine change | [Speed test](analysis-speed-test.md) run and medium accepted 2026-12-29. [Categories](mistake-categories.md) accepted 2026-12-29. [Accuracy test](category-accuracy-test.md) on 50 mistakes: checked by two other LLMs on 2026-12-29 (38 and 31 of 50 the same as the app), not yet by a person (open risk). **Part finished:** [engine change](engine-change.md) accepted 2026-12-29 |
 | 3. Queue and engine workers: fair turns, late results | Not started |
-| 4. Data model and separation between users | Not started |
+| 4. Data model and separation between users | Not started. Also the choices left from the tech stack round: React with Vite ([ADR-7](adrs/007-mobile-and-web-framework.md)), Drizzle ([ADR-8](adrs/008-data-access.md)), Vitest and Playwright, all proposed |
 | 5. Accounts, invitations and recovery | Not started. Decided 2026-12-29: the owner has access first, and every user can invite others. People sign in by emailed link, without passwords, so an email-sending service is needed. Open: see "For part 5" below |
 | 6. Imports and platform limits | Not started |
-| 7. Progress and practice rules, with RI-1 to RI-10 (RI-4, RI-5 and RI-9 were settled with categories in part 2) | Not started |
+| 7. Progress and practice rules, with RI-1 to RI-10 (all agreed by the owner on 2026-12-28; to be checked against several users and the phone copy). Also the 40% limit for "Other" (AC-5): 42% in the 50-mistake sample | Not started |
 | 8. Deploying, backups, restore and alerts | Not started |
 
 ## For part 5: signing in by emailed link
@@ -158,9 +158,10 @@ If Q1 is "anyone who signs up", more is needed: proof that a player owns a linke
 Decided by the owner on 2026-12-29. It replaces the earlier working assumption of no email service, with passwords and reset links sent by the owner. Not designed yet. To settle in part 5:
 
 - **Which email service:** cost, where it stores data, and what it keeps. It will see each person's email address and sign-in link.
-- **iPhone:** an emailed link may open in the browser instead of the installed app, so the person could be signed in in the wrong place. Not verified. A short code to type into the app would avoid this, but the owner turned a code down in another session, so ask again only if a check confirms the problem.
+- **iPhone:** an emailed link opens in the browser, which may not share its sign-in with the app on the home screen. Not tested. The owner turned down a short code on 2026-12-29. The idea to test first: confirm in the browser, and the waiting app signs itself in (AC-28).
 - **Link rules:** how long a link works, single use, and mail scanners that open links before the person does.
-- **Limits:** how many sign-in emails and invitations one person can send.
+- **Limits:** how many sign-in emails and invitations one person can send, and how many accounts the server accepts. Another session suggested at most 10 (AC-27), never confirmed by the owner; the design must reach about 100. Suggested: a setting that starts at 10.
+- **Removing a user:** the owner wanted no administrator. Whoever runs the server could still do it directly in the database.
 - **Recovery:** what happens when someone loses access to their email address.
 - **If the email service is down:** nobody new can sign in; people already signed in are not affected.
-- **Sign-in library:** Better Auth, proposed in the main project folder, or our own code.
+- **Sign-in library:** Better Auth, proposed in [ADR-9](adrs/009-multi-user-sign-in.md), or our own code.

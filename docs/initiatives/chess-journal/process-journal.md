@@ -1,10 +1,10 @@
 # Process journal: Chess Journal
 
-Covered up to: 2026-12-28 14:48
+Covered up to: 2026-12-29 14:44
 
-Added separately: one decision from 2026-12-29 21:17. The other rounds of 29 December are not journalled yet, so the table, patterns and open threads below do not include that day.
+Added separately: one decision from 2026-12-29 21:17. The other rounds after 14:44 that day are not journalled yet, so the table, patterns and open threads below do not include them.
 
-Sources: the project's saved conversations (`f52738eb` main work, `061f61ef` process changes, `e2bcb0ed` journal), and the files in this folder, `.claude/commands/`, `templates/` and [AGENTS.md](../../../AGENTS.md). Two more saved conversations (`b8af30f3`, `e24b0b9a`) are copies of the main one up to 28 December 10:05, so their rounds are counted once. Times are local.
+Sources: the project's saved conversations (`f52738eb` main work, `061f61ef` process changes, `e2bcb0ed` journal, `95ccdcc0` badges and licences, held in a separate copy of the project), the commit history, and the files in this folder, `.claude/commands/`, `templates/` and [AGENTS.md](../../../AGENTS.md). Two more saved conversations (`b8af30f3`, `e24b0b9a`) are copies of the main one up to 28 December 10:05, so their rounds are counted once. Two later ones (`3e689382`, `58a256fe`) also repeat the main conversation. Times are local.
 
 This records how you worked. It approves nothing. Obvious typos in quotes are fixed.
 
@@ -13,13 +13,14 @@ This records how you worked. It approves nothing. Obvious typos in quotes are fi
 | Phase | Commands typed | Rounds | Where it stands |
 | --- | --- | --- | --- |
 | Discovery | `/product` once, `/discover` once | 2, both from commands | Recorded as direction confirmed; who the first version is for is still an assumption |
-| Refinement | `/refine` once | 5: 1 from the command, 4 from plain replies | Recorded as approved, including revision 2. Revision 3 was added on 28 December at your request, without reopening the phase |
-| Prototype | `/prototype` twice | 7: 2 from commands, 5 from plain replies | Reopened, then closed again on 28 December with design A chosen. No working version of A; labelling and speed test not run |
-| Architecture | `/architect-phase` twice | 3: 2 from commands, 1 from a plain reply | Open at round 3. Draft, not approved; ten suggestions unanswered |
-| Specification | `/spec` never | 0 | Not started |
-| About the process itself | none | 11, all plain messages | Phase loop and three-design prototype process both applied; you do not like the current flow, reason not yet given |
+| Refinement | `/refine` once | 14: 1 from the command, 13 from plain replies | Reopened 29 December for multiple users. Revision 8 approved; revision 9 (login by email link, users invite users) is a draft. Open |
+| Prototype | `/prototype` twice | 7: 2 from commands, 5 from plain replies | Closed on 28 December with design A chosen. No working version of A |
+| Architecture | `/architect-phase` three times | 18: 3 from commands, 15 from plain replies | Approved 28 December. Reopened 29 December for the tech stack, then paused until the multi-user requirements are settled |
+| Specification | `/spec` never typed; started by "move on" | 7, all plain replies | Draft at round 6, paused, not approved |
+| Publishing the repo | none | 12, all plain messages | On GitHub, public, with a live demo and an MIT licence |
+| About the process itself | none | 21, all plain messages | Architecture rebuilt as five steps on 29 December, not used yet. You are still improving the setup |
 
-**Counting:** 28 rounds, from seven typed commands and 21 plain messages. Each round is counted once, under the phase of the main work that came back. [initiative.md](initiative.md) numbers the prototype rounds 1 to 5, because it counts the first day's work as two rounds where this journal counts three, and does not number the closing message.
+**Counting:** 81 rounds, from eight typed commands and 73 plain messages. Each round is counted once, under the phase of the main work that came back. [initiative.md](initiative.md) numbers the prototype rounds 1 to 5, because it counts the first day's work as two rounds where this journal counts three, and does not number the closing message.
 
 ## Journal
 
@@ -170,7 +171,156 @@ This records how you worked. It approves nothing. Obvious typos in quotes are fi
 - **Came back:** this entry, and a check of the files. At 14:48 the [prototype command](../../../.claude/commands/prototype.md) and [AGENTS.md](../../../AGENTS.md) still ask for three designs, and all three design folders are still there. Design A is the only one carried forward.
 - **Changed:** no rule yet. It is not clear whether you mean choosing design A, or going back to one design as the rule.
 
+**14:58, Publishing the repo, plain message in the journal session**
+- **You:** asked to commit with a proper first message and push to your GitHub repo.
+- **Came back:** the first commit, 72 files, pushed to `main`. The repo was private at that point.
+
+**15:39 to 15:47, Publishing the repo, seven plain messages in a new session**
+- **You:** asked for a visitor badge and other useful ones, chose three, and had them pushed. You noticed "each view is counted as 2?" and had the badge relabelled "views" and restarted.
+- **Came back:** live demo, views and version badges. The double count could not be reproduced; the badge counts image loads, not people.
+- **Changed:** GitHub Pages was turned on, so the three designs are online.
+
+**16:10 to 16:51, Architecture, five plain replies**
+- **You:** asked what a line about chess.js means, what "(FR-16, AC-19)" and "BR" are, whether you should read all the files in docs, and whether the phase was done.
+- **Came back:** plain explanations. Only the ten suggestions needed you, and the phase was still open.
+- **Changed:** nothing in the design.
+
+**16:11 to 16:23, Publishing the repo, four plain messages in the badge session**
+- **You:** asked whether the licensing is correct, then "add all these fixes", "Rename and push", and whether it was pushed.
+- **Came back:** an MIT licence, notices for the two source projects, and a corrected folder name that had broken a skill's links.
+- **Changed:** all of it is on `main`.
+
+**16:59, Architecture, plain reply**
+- **You:** weaknesses come from labels and themes at this stage; "later an AI coach" will interpret the analyses.
+- **Came back:** that rule, plus one for the three game phases, in the [requirements](requirements.md).
+- **Changed:** requirements revision 4. The files credit the phase definitions to you, but the saved messages do not show you giving them.
+
+**17:05, Architecture, plain reply**
+- **You:** "what exactly do you need from me, what should I decide on".
+- **Came back:** the ten suggestions rewritten as short questions with a proposed answer each.
+
+**17:37 and 17:38, Architecture, three plain replies**
+- **You:** corrected one: opening and endgame "are not mistake types, they are game phases". Questioned another, the "difficult good move", as not a functional description. Then agreed with the rest.
+- **Came back:** type and phase are now separate labels, and the difficult good move has four checkable conditions. The agent did not count that last rule as approved, and asked again.
+- **Changed:** nine suggestions agreed.
+
+**17:40, Specification, plain reply**
+- **You:** "Rule OK, move on".
+- **Came back:** architecture closed, a first [specification](specification.md) draft, and an independent review that found 12 gaps. Twelve decisions came back to you.
+- **Changed:** this is the first phase change made with your own clear words, without a command.
+
 ### 2026-12-29
+
+**09:51, Specification, plain reply**
+- **You:** answered the list by number. You changed the puzzle order, said a missed checkmate is a mistake, and asked two questions back: "do we need it?" about a Home section, and why games stay after unlinking.
+- **Came back:** ten settled, two explained with a simpler suggestion each.
+
+**09:53, Specification, plain reply**
+- **You:** "remove it", and "unlinking removes everything".
+- **Came back:** both applied, and a request for final approval.
+
+**09:54, Specification, plain reply**
+- **You:** "OK do it" to the Stockfish test, and "I wanna host it on Coolify".
+- **Came back:** the speed test passed: about 12 seconds per game on your Mac, against a 5-minute target. Hosting was added to the [decision record](adrs/001-single-server.md).
+- **Changed:** two old questions were closed. The agent did not treat "OK do it" as approval of the specification.
+
+**10:57, Specification, plain reply**
+- **You:** gave your Lichess username.
+- **Came back:** 259 mistakes found in your 60 newest games. 52% fit no type, above the 40% limit you agreed. A page is ready for you to label 100 of them, and two extra types were suggested.
+- **Changed:** nothing decided yet.
+
+**10:57 and 10:58, About the process, two plain messages in the process session**
+- **You:** asked in which phase the technical architecture and stack should be discussed, then "do it".
+- **Came back:** a finding that no phase asked you about the stack, then a tech stack step in the [architecture command](../../../.claude/commands/architect-phase.md): two or three options per main choice, and you decide. The [spec command](../../../.claude/commands/spec.md) now checks for it.
+- **Changed:** the rules. The step has not been used yet.
+
+**11:04, About the process, plain reply in the process session**
+- **You:** declined a quick comparison: "no, I will run architect again, then spec".
+- **Came back:** a suggested message for reopening architecture for the stack only.
+
+**11:05, About the process, plain message in the journal session**
+- **You:** "update journal with recent adjustments, I still am not liking the setup but working towards it".
+- **Came back:** this update.
+
+**11:05, Specification, plain reply**
+- **You:** "Add both types", agreeing to the two extra mistake types.
+- **Came back:** both added. Mistakes that fit no type fell from 52% to 35%, under your 40% limit. The types were chosen on the same 60 games, so this needs checking on others.
+
+**11:06, Specification, plain reply**
+- **You:** "done", about labelling the mistakes.
+- **Came back:** none of your answers had been saved. The agent tested saving, found it worked, and suggested doing 40 first.
+- **Changed:** nothing. You moved to architecture next.
+
+**11:08, Architecture, typed `/architect-phase`**
+- **You:** reopened it for the tech stack only, and added "be aware that I need a mobile app".
+- **Came back:** three kinds of mobile app compared, and a suggestion for each other main choice.
+- **Changed:** the specification was paused. Until then the approved requirements said "no native app".
+
+**11:27 to 11:33, Architecture, three plain replies**
+- **You:** asked "why Hono, why not Elysia". Then said you don't know server-side Node.js or Bun well, so you weren't sure which to choose. Then "yes" to the suggestion.
+- **Came back:** a comparison, then a recommendation based on what you had said about your experience.
+- **Changed:** you decided on Node.js with Hono, and an installable web app first. A store version can come later.
+
+**11:34, Architecture, plain reply**
+- **You:** "there will be multiple users", so it needs a login, and you suggested Better Auth.
+- **Came back:** agreement on Better Auth, a warning that this is a bigger change than a login, and a question about who the users are.
+- **Changed:** the approved scope was one player. The agent recommended reopening the requirements.
+
+**11:36, Refinement, plain reply**
+- **You:** "Yes, invited only".
+- **Came back:** requirements reopened for multiple users only, with seven numbered suggestions (revision 8).
+- **Changed:** the tech stack was paused.
+
+**11:39, Refinement, plain reply**
+- **You:** quoted one of the seven: analysis "should be async also".
+- **Came back:** background analysis, which the design already had, is now written in the [requirements](requirements.md).
+
+**11:40, About the process, plain message in the process session**
+- **You:** technical refinement "is not limited to tech stack"; a detailed, well-rounded architecture needs more, "maybe more skills, more commands even".
+- **Came back:** agreement that the phase was too thin, and a proposal: five steps by topic, five new skills and one new command.
+
+**11:48, About the process, plain reply**
+- **You:** "no, I don't like this either", and asked about a TLA+ refinement skill you had found.
+- **Came back:** advice against that skill, and an idea to refine level by level instead.
+- **Changed:** nothing. The five skills and the command were not added.
+
+**12:21, About the process, plain reply**
+- **You:** described how a team of engineers would do it: after the product design and requirements, propose whole solutions, then go into detail with trade-offs and edge cases, and make sure the main processes and bottlenecks are covered.
+- **Came back:** "That's a better model than mine", and a phase built on it.
+
+**12:26, About the process, plain reply**
+- **You:** "Apply it".
+- **Came back:** a rewritten [architecture command](../../../.claude/commands/architect-phase.md) with five steps: understand, propose, compare, go into detail, prove it. The [architect skill](../../../.claude/skills/architect/SKILL.md), the architect agent, templates and related rules were updated to match.
+- **Changed:** the tech stack is now part of each proposal, which replaces the separate stack step added that morning. No new command.
+
+**12:29, Refinement, plain reply**
+- **You:** "All six are OK".
+- **Came back:** revision 8 approved. The phase stayed open.
+
+**12:30, About the process, plain message in the process session**
+- **You:** "what is the process now, what should I do?"
+- **Came back:** one next step (architecture again from step 1, with a message to paste) and a table of what you get and do at each step.
+
+**12:31, Refinement, plain reply**
+- **You:** login with a magic link, and "no need for admin user".
+- **Came back:** revision 9, and a question this opened: without an admin, who lets people in? The agent suggested a list of allowed addresses.
+
+**13:21 and 13:57, Refinement, two plain replies**
+- **You:** chose option 2, users invite others, with "no allowed list". Then confirmed that only you start without an invitation.
+- **Came back:** both applied, with suggested limits: 10 accounts, and how long links and logins last.
+
+**13:58, Refinement, plain reply**
+- **You:** "no need for this", about the short code in the login email.
+- **Came back:** the code removed, with a warning that on an iPhone the link opens the browser, not the app on the home screen.
+
+**14:15 and 14:20, Refinement, two plain replies**
+- **You:** asked whether the link takes the user to the app, and whether you are logged in when you come back to it.
+- **Came back:** on an iPhone, only with an extra step that still has to be designed and tested: confirm in the browser, and the waiting app logs itself in.
+- **Changed:** nothing. The phase is open and waiting for you.
+
+**14:44, About the process, plain message in the journal session**
+- **You:** "update journal with recent adjustments, I'm improving the setup and product design phase".
+- **Came back:** this update. The setup change since the last one is the architecture phase. The discover, refine and prototype commands have not changed since 28 December.
 
 **21:17, Architecture, plain reply: engine level chosen**
 - **Before:** the speed test compared three levels of how hard Stockfish thinks about each move: light, medium and thorough. The agent recommended medium. At 21:15 you asked what medium means, and it was explained.
@@ -193,47 +343,62 @@ These are interpretations of the rounds above.
 - **You agree and change things in one message.** 17:31, 17:37 and 17:50 on 22 December each mix acceptance with new requirements or limits.
 - **You reply to what matters to you, and other questions stay open.** The audience question went unanswered at 17:23 on 22 December, and the eight architecture suggestions at 10:39 on 28 December.
 - **You go back to work recorded as approved.** You typed `/refine` one minute after the scope was marked approved (17:38, 22 December), and `/prototype` after the phone design was (12:47, 28 December).
-- **You improve the process as you go.** You questioned a phase, then had its rules changed: 17:51 and 19:19 on 22 December; 12:11 and 12:14 on 28 December. You do this in separate sessions.
+- **You improve the process as you go.** You questioned a phase, then had its rules changed: 17:51 and 19:19 on 22 December; 12:11 and 12:14 on 28 December; 10:57, 10:58 and 11:40 to 12:26 on 29 December. You do this in separate sessions.
 - **You keep control with the player.** Notes are optional (17:31) and difficulty is theirs to set (17:44), both 22 December. Imports need a confirmation (10:39, 28 December).
 - **When asked one clear question, you decide in a few words.** "Nothing else, apply it" (12:14), "Build the three" (12:49) and "A is better" (13:56), all 28 December.
-- **Early signal: you choose against the recommendation.** The agent suggested mixing B and C; you chose A (13:56, 28 December).
+- **You ask until it is clear, then decide.** 16:10 to 16:51 and 17:05 on 28 December were questions; the decisions followed at 17:37 to 17:40. You did the same on 29 December at 09:51 and 09:53.
+- **You catch things the agent got wrong or left vague.** Phases listed as mistake types and the unclear "difficult good move" (17:37 and 17:38, 28 December), a section you didn't need (09:51, 29 December).
+- **You sometimes choose against the recommendation.** Design A instead of a mix of B and C (13:56, 28 December); users inviting users instead of an allowed list (13:21), and no short code (13:58), both 29 December.
+- **You follow it when you don't know the area.** You said you don't know Node.js or Bun well, then accepted the suggestion (11:32 and 11:33, 29 December).
+- **You think from how real people work.** A team of engineers was your model for architecture (12:21), and you walked through the login as a user would (14:15 and 14:20), both 29 December.
+- **Big requirements appear while you discuss technology.** The mobile app (11:08) and multiple users (11:34) both came up in the tech stack round on 29 December, after the requirements were approved.
 
 ## Friction and ideas
 
 1. **Refinement moved on too early. Fixed 2026-12-22 at 19:19, at your request.**
    - *Was:* at 17:37, partial agreement moved the phase to Prototype in the same turn. This journal first listed the fix as proposed only.
    - *Now:* the Phase loop covers every phase, not only refine.
-   - *In use:* on 28 December the agent stopped and kept the phase open after 10:39, 12:47, 12:49 and 13:56. Refine itself has not been run again since the fix.
+   - *In use:* on 28 December the agent stopped and kept the phase open after 10:39, 12:47, 12:49 and 13:56. On 29 December refinement was reopened and stayed open after "All six are OK" (12:29).
 2. **Feedback is recorded as approval. Rule fixed, older records unchanged.**
    - The loop now says feedback and partial agreement are not an instruction to move on. [initiative.md](initiative.md) notes that the 17:37 move would not count today.
    - The 22 December approvals of the scope, assumptions, thresholds and revision 2 still stand as logged; you have not been asked to reconfirm them.
    - Moving on still counts as approval. That is how the phone design was approved at 10:00 on 28 December, without words from you.
-   - The files still disagree on the audience: [requirements.md](requirements.md) counts "one player, the owner" as approved, while [discovery.md](discovery.md) and [initiative.md](initiative.md) call the target user an assumption.
-3. **Questions get lost between rounds. Still open.** The audience and the Stockfish download were never answered directly. The architecture suggestions, now ten, have joined them. The latest reply says moving on without changes would record them all as approved.
+   - [discovery.md](discovery.md) and [initiative.md](initiative.md) still call the target user an assumption, although you have now said who the users are.
+3. **Questions get lost between rounds. Better, not solved.** The Stockfish download, test games, hosting and all ten architecture suggestions were answered on 28 and 29 December. Who it is for was settled on 29 December at 11:34 and 11:36: several users, by invitation.
 4. **The transcript reader missed messages sent while the agent was working. Fixed 2026-12-22.**
 5. **Only one design was shown. Fixed 2026-12-28 at 12:14, at your request.** You used the new process the same day and compared three designs. Its last step, Deepen, was skipped when you moved on, so it has not been tried.
-6. **One status line is out of date. Still open.** [prototype-evaluation.md](prototype-evaluation.md) still says the prototypes are awaiting your feedback, although you have chosen design A.
+6. **Some status lines are out of date. Still open.** [prototype-evaluation.md](prototype-evaluation.md) still opens by saying the prototypes await your feedback and Part B was not run. [initiative.md](initiative.md) also says Part B was not run, although the speed half is done.
 7. **The transcript reader repeated copied conversations. Fixed 2026-12-28, after this update.** It listed the 10:00 architecture round three times, and showed an automatic conversation summary (11:34, 28 December) as if you had typed it. Neither is counted as a round here.
 
-8. **You don't like the current flow. Still open, cause unknown.** You said so at 14:47 on 28 December, after both process fixes (Friction 1 and 5) were in place.
+8. **You don't like the setup. Partly explained, being worked on.** You said so on 28 December at 14:47 and on 29 December at 11:05. For architecture you then said what was missing: more than a tech stack, in detail and well-rounded (11:40). You have not said whether anything else bothers you. At 14:44 you described yourself as improving it.
+9. **The tech stack was never put to you. Fixed 2026-12-29.** The architecture had been approved without a choice of web framework, database library or test tools. You used the new stack step at 11:08; at 12:26 it became part of the five-step phase.
+10. **The documents are hard to read without help. Still open.** You had to ask what the codes mean, which files to read, and what to decide (16:42 to 17:05, 28 December). The plain question table at 17:05 is what got you to decisions.
+11. **The transcript reader missed work done in separate copies of the project. Fixed 2026-12-29.** It had left out the badge and licence session.
+12. **The architecture phase was too thin. Rewritten 2026-12-29 at 12:26, from your description, not used yet.** It was a single drafting step. The first test will be Chess Journal itself.
+13. **Product and setup change at the same time. Still open.** On 29 December the main session was settling requirements while the process session rewrote the next phase. By 12:30 you had to ask what the process was now and what to do.
+14. **The audience was settled late. Still open.** The question was first asked on 22 December. The answer on 29 December reopened refinement and paused architecture and the specification.
 
 ## Open threads
 
-**Waiting for your approval**
-- The architecture draft, including its ten suggestions (RI-1 to RI-10 in [architecture.md](architecture.md)). RI-1 includes the earlier question about older mistakes in the practice line.
-- Opening your own games or positions from a weakness in Progress. You did not answer this suggestion; the architecture draft now includes it, saying your requirements already ask for it.
+**Your next steps**
+- Finish refinement: approve revision 9 or change it. Moving on also approves the suggested limits (10 accounts; 10 minutes for a login link, 7 days for an invitation, 30 days logged in).
+- Then run architecture again, from step 1 of the new five steps, with multiple users included.
+- Then finish the specification, a round 6 draft written for one player.
 
 **Waiting for your answer**
+- The rest of the tech stack: Better Auth, React with Vite, Drizzle, Vitest and Playwright, and the smaller tools.
+- Labels for the 100 mistakes. One answer is saved, marked "unsure".
+- Where does Coolify run, and how big is that server? More users make this matter more.
 - Should the prototype rule go back to one design? The files still say three.
-- What don't you like about the current flow?
-- May Stockfish 19 be downloaded for the labelling and speed test?
-- Which username or exported games should that test use?
-- Is the first version only for you?
-- Where will the app be hosted?
+- Is there anything else about the setup you don't like, besides architecture?
 
 **Not done**
-- The labelling and speed test (Part B), a working version of design A, and the specification.
+- An email service, which login now depends on, and the iPhone login step.
+- A check of the Lichess and Chess.com terms, before you invite anyone.
+- The accuracy half of the test, the speed test on your server, a test on a real phone, and a working version of design A.
 
 **Closed since the last update**
-- Applying the refine and approval fix: done on 22 December.
-- The phone-first design: recorded as approved on 28 December by moving on, then reopened the same day. You then chose design A.
+- Who the app is for: several users, by invitation.
+- Node.js with Hono, and an installable web app first.
+- How people join and log in: users invite others, login by email link, no admin, no password.
+- What was wrong with the architecture phase: rewritten the way you described.

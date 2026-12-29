@@ -1,4 +1,4 @@
-# ADR-7: One central database, with a copy on the device
+# ADR-10: One central database, with a copy on the device
 
 - Status: accepted by the owner, 2026-12-29
 - Date: 2026-12-29

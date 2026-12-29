@@ -1,6 +1,6 @@
 # ADR-4: Write our own mistake detectors and board
 
-- Status: proposed
+- Status: accepted 2026-12-28
 - Date: 2026-12-28
 - Related requirements: FR-5, FR-17, NFR-4
 

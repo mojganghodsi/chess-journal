@@ -2,7 +2,7 @@
 
 Status: DRAFT, step 4 of 5 (Go into detail), part 1, 2026-12-29. Written by the main session. Nothing here has been built or tested. **Accepted by the owner on 2026-12-29**, including SY-1 to SY-5, the third-device rule and the smaller choices.
 
-Covers S2, FR-9, FR-10 to FR-12, FR-15, AC-14, AC-20, AC-21, NFR-2, and processes P6 to P11. Follows [ADR-7](adrs/007-central-database-device-copy.md) and [ADR-8](adrs/008-journal-on-the-phone.md).
+Covers S2, FR-9, FR-10 to FR-12, FR-15, AC-14, AC-20, AC-21, NFR-2, and processes P6 to P11. Follows [ADR-10](adrs/010-central-database-device-copy.md) and [ADR-11](adrs/011-journal-on-the-phone.md).
 
 ## The idea
 
@@ -137,10 +137,10 @@ When the phone is online again, puzzle results are sent, and review dates and "l
 
 ## Effect on the requirements
 
-The owner confirmed on 2026-12-29 that the full copy belongs in the first version. S2 and AC-27 were therefore applied as requirements revision 5:
+The owner confirmed on 2026-12-29 that the full copy belongs in the first version. S2 and AC-31 were therefore applied as requirements revision 5:
 
 - **S2:** Offline, the player can use their whole journal: review, practise, see progress and write notes. Importing and account actions need a connection.
-- **AC-27:** After a completed sync, with the connection off, every analysed game opens, own-mistake puzzles and the puzzle pack work, and progress shows for any period. Notes and results made offline appear on the server once each after reconnecting. Unsent items are counted on screen.
+- **AC-31:** After a completed sync, with the connection off, every analysed game opens, own-mistake puzzles and the puzzle pack work, and progress shows for any period. Notes and results made offline appear on the server once each after reconnecting. Unsent items are counted on screen.
 
 ## Not known yet
 

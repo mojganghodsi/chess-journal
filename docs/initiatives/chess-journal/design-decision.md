@@ -4,15 +4,17 @@ Status: Design A (Tabs) chosen by the owner on 2026-12-28 after comparing three 
 
 ## Round 5: design A chosen (2026-12-28)
 
-Three designs were shown in [prototypes/index.html](prototypes/index.html). The owner chose **A. Tabs**: "A is better". The agent had recommended a mix of B and C.
+Three designs were shown side by side. The owner chose **A. Tabs**: "A is better". The agent had recommended a mix of B and C.
 
 | Design | Outcome | Owner's reason |
 | --- | --- | --- |
 | A. Tabs | Chosen | Not given beyond "better" |
-| B. One at a time | Not chosen; kept in prototypes/design-b-one-at-a-time | Not given |
-| C. Topics | Not chosen; kept in prototypes/design-c-topics | Not given |
+| B. One at a time | Not chosen; deleted 2026-12-29, in git history | Not given |
+| C. Topics | Not chosen; deleted 2026-12-29, in git history | Not given |
 
 In Progress, each weakness also opens the games behind it. The agent proposed this from C; AC-6 already requires the link to games, so it is part of design A. The mini-board strip from C is not included.
+
+**Update, 2026-12-29 (round 6):** design A was made to work with real games. At the owner's request ("remove all the old prototypes"), designs B and C, the design A mockup and the first prototype were deleted. They remain in git history at commit `dfb23ac`.
 
 ## Earlier decision (rounds 1 and 2): decision and requirements IDs
 
@@ -40,3 +42,7 @@ Phone-first direction set by the owner on 2026-12-22: bottom tabs, full-width bo
 ## Owner approval or skip rationale
 
 The owner typed `/architect-phase` on 2026-12-28 without further changes. Under the phase loop, moving on approves the current draft.
+
+**Note, 2026-12-28:** the prototypes show Opening and Endgame as mistake types. The owner corrected this: they are phases (BR-13). The disposable prototypes were not changed; the built app follows requirements.md.
+
+**Note, 2026-12-29:** the owner removed the "Work on next" box from Home.

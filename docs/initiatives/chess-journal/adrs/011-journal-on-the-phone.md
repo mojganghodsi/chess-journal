@@ -1,4 +1,4 @@
-# ADR-8: Separate engine workers, and the whole journal on the phone
+# ADR-11: Separate engine workers, and the whole journal on the phone
 
 - Status: accepted by the owner, 2026-12-29 (proposal C)
 - Date: 2026-12-29

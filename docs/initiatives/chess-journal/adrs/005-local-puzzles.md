@@ -1,6 +1,6 @@
 # ADR-5: Keep a local copy of Lichess puzzles
 
-- Status: proposed
+- Status: accepted 2026-12-28
 - Date: 2026-12-28
 - Related requirements: FR-11, FR-16, AC-11
 

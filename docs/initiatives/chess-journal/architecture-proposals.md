@@ -1,8 +1,8 @@
 # Architecture proposals
 
-Status: **Proposal C chosen by the owner on 2026-12-29** ([ADR-8](adrs/008-journal-on-the-phone.md)). The agent had recommended B. A and B are kept below as not chosen; the owner gave no reason. See also the [comparison](#comparison-step-3).
+Status: **Proposal C chosen by the owner on 2026-12-29** ([ADR-11](adrs/011-journal-on-the-phone.md)). The agent had recommended B. A and B are kept below as not chosen; the owner gave no reason. See also the [comparison](#comparison-step-3).
 
-**Decided by the owner, 2026-12-29:** one central database with a copy on the device ([ADR-7](adrs/007-central-database-device-copy.md)). All three proposals follow it.
+**Decided by the owner, 2026-12-29:** one central database with a copy on the device ([ADR-10](adrs/010-central-database-device-copy.md)). All three proposals follow it.
 
 Main processes (P1 to P11) and bottlenecks (B1 to B7) are defined in [architecture.md](architecture.md).
 

@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What went wrong?</title><style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f5,#191a1c);--fg:light-dark(#1c1d1f,#eee);--mut:light-dark(#5b5e63,#a9adb3);--line:light-dark(#c9ccd1,#44474c);--card:light-dark(#fff,#242629);--acc:light-dark(#1257b8,#8ab8ff)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui}main{max-width:900px;margin:auto;padding:16px;display:grid;gap:20px}@media(min-width:760px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}header{grid-column:1/-1}}
+h1{font-size:20px;margin:0}p{margin:4px 0}.m{color:var(--mut)}#bd{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;container-type:inline-size;border:1px solid var(--line)}
+.s{display:grid;place-items:center;font-size:10cqw;line-height:1;position:relative;background:#e9dfc9}.d{background:#9c8464}.s span{font-family:"Apple Symbols","Segoe UI Symbol",sans-serif}.W{color:#fff;-webkit-text-stroke:.35cqw #222}.B{color:#1b1b1b}.h{box-shadow:inset 0 0 0 .8cqw #1257b8}.s i{position:absolute;left:3px;bottom:1px;font:600 10px system-ui;color:#222}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer;text-align:left}button:hover{border-color:var(--acc)}button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}button[aria-pressed=true]{border:2px solid var(--acc);font-weight:600}button:disabled{opacity:.45;cursor:default}
+.r{display:flex;gap:8px;margin-top:8px}.r button{flex:1;text-align:center}#o{display:grid;gap:8px;margin-top:12px}progress{width:100%;accent-color:var(--acc)}</style></head><body><main>
+<header><h1>What went wrong?</h1><p class="m" id="n"></p><progress id="pr" max="100" aria-label="Answered"></progress></header>
+<section><div id="bd" role="img"></div><p id="st" aria-live="polite"></p><div class="r"><button id="b1">Your move</button><button id="b2">Better move</button></div><div class="r"><button id="pv">Step back</button><button id="nx">Step forward</button></div></section>
+<section><p id="q"></p><p class="m">If more than one fits, choose the first one in the list. Answers save by themselves, so you can stop at any time.</p><div id="o"></div><div class="r"><button id="back">Previous</button><button id="skip">Next</button></div></section></main>
+<script src="chess.js"></script><script>
+const $=i=>document.getElementById(i),G={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'},PN={k:'King',q:'Queen',r:'Rook',b:'Bishop',n:'Knight',p:'Pawn'};
+const T=[['mate','I missed a checkmate'],['hanging','I left a piece where it could be taken for free'],['tactic','I missed a chance to win a piece or more'],['allowed','I let the opponent win something with a trick, or get a checkmate'],['pawn','I lost a pawn for nothing'],['none','Something else'],['unsure','I can\'t tell']];
+let S,A,k=0,line='you',n=0;
+const mv=(s,u)=>Chess.legal(s).find(m=>Chess.name(m.f)+Chess.name(m.t)+(m.pr||'')===u);
+const say=(s,m)=>`${PN[m.p.toLowerCase()]} ${Chess.name(m.f)} ${s.b[m.t]||m.ep!==undefined?'takes':'to'} ${Chess.name(m.t)}`;
+function draw(){const x=S[k],L=line==='you'?[x.played,...x.reply]:x.best;let s=Chess.load(x.fen),last,t='The position before your move. You play '+(x.white?'White':'Black')+'.';
+ for(let i=0;i<n;i++){const m=mv(s,L[i]);t=(i%2?'Opponent: ':'You: ')+say(s,m);last=m;s=Chess.play(s,m)}
+ if(n&&!Chess.legal(s).length)t+=Chess.inCheck(s,s.w)?'. Checkmate':'. Stalemate';
+ $('bd').replaceChildren(...Array.from({length:64},(_,j)=>{const i=x.white?j:63-j,p=s.b[i],e=document.createElement('div');e.className='s'+((i+(i>>3))%2?' d':'')+(last&&(last.f===i||last.t===i)?' h':'');if(p){const g=document.createElement('span');g.textContent=G[p.toLowerCase()]+'\uFE0E';g.className=Chess.isW(p)?'W':'B';e.append(g)}if(j%8===0||j>55){const c=document.createElement('i');c.textContent=j%8===0?Chess.name(i)[1]+(j===56?Chess.name(i)[0]:''):Chess.name(i)[0];e.append(c)}return e}));
+ $('bd').setAttribute('aria-label',t);$('st').textContent=t;$('pv').disabled=!n;$('nx').disabled=n>=L.length;$('b1').setAttribute('aria-pressed',line==='you');$('b2').setAttribute('aria-pressed',line==='best')}
+function show(){const x=S[k],s=Chess.load(x.fen),done=Object.keys(A).length;$('n').textContent=`Position ${k+1} of ${S.length}. ${done} answered.`;$('pr').max=S.length;$('pr').value=done;
+ $('q').textContent=`Move ${x.no}. You played ${say(s,mv(s,x.played))}. Better was ${say(s,mv(s,x.best[0]))}.`+(x.loss>=1?` Your move cost ${Math.round(x.loss)} points of winning chance.`:'');
+ $('o').replaceChildren(...T.map(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed',A[x.id]===v);b.onclick=async()=>{const r=await fetch('labels',{method:'POST',body:JSON.stringify({id:x.id,type:v})}).catch(()=>0);if(!r.ok){$('n').textContent='Not saved. Please try again.';return}A[x.id]=v;if(k<S.length-1){k++;line='you';n=0}show()};return b}));
+ $('back').disabled=!k;$('skip').disabled=k===S.length-1;draw()}
+$('b1').onclick=()=>{line='you';n=1;draw()};$('b2').onclick=()=>{line='best';n=1;draw()};$('pv').onclick=()=>{n--;draw()};$('nx').onclick=()=>{n++;draw()};
+$('back').onclick=()=>{k--;line='you';n=0;show()};$('skip').onclick=()=>{k++;line='you';n=0;show()};
+fetch('data').then(r=>r.json()).then(d=>{S=d.sample;A=d.labels;const f=S.findIndex(x=>!A[x.id]);k=f<0?S.length-1:f;show()});
+</script></body></html>

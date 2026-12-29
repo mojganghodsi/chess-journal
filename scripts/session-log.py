@@ -16,7 +16,9 @@ args = ap.parse_args()
 root = Path(__file__).resolve().parent.parent
 folder = Path.home() / ".claude/projects" / re.sub(r"[^A-Za-z0-9]", "-", str(root))
 # Oldest first, so a copied session's entries are credited to the original.
-files = sorted(folder.glob("*.jsonl"), key=lambda f: getattr(f.stat(), "st_birthtime", f.stat().st_mtime))
+# Worktree sessions are stored in sibling folders.
+folders = [folder, *folder.parent.glob(folder.name + "--claude-worktrees-*")]
+files = sorted((f for d in folders for f in d.glob("*.jsonl")), key=lambda f: getattr(f.stat(), "st_birthtime", f.stat().st_mtime))
 if not files:
     raise SystemExit(f"No transcripts found in {folder}")
 
@@ -47,7 +49,7 @@ for f in files:
             content = [{"type": "text", "text": content}]
         for b in content:
             if b.get("type") == "text":
-                text = b["text"].strip()
+                text = re.sub(r"<system-reminder>.*?</system-reminder>", "", b["text"], flags=re.S).strip()
                 name = re.search(r"<command-name>(.*?)</command-name>", text, re.S)
                 if name:
                     a = re.search(r"<command-args>(.*?)</command-args>", text, re.S)
