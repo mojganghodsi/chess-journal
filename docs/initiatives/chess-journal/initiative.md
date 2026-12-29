@@ -2,11 +2,11 @@
 
 - Owner: project owner (requester)
 - Goal: turn a player's Chess.com and Lichess games into a lasting record of strengths, weaknesses and progress, with matching puzzles
-- Current phase: Architecture, round 28, step 4 of 5 (Go into detail), between parts 2 and 3, open
+- Current phase: Architecture, round 30, step 4 of 5 (Go into detail), between parts 3 and 4, open
 - Discovery: direction confirmed by owner; target user carried forward as an assumption
 - Refinement: approved 2026-12-22, including revision 2; revisions 3 to 7 added 2026-12-28 and 2026-12-29 at the owner's request, without reopening the phase. Reopened 2026-12-29 for multiple users (revision 8 approved the same day; revision 9 draft). Its open points (limits for accounts and links) moved to architecture part 5
 - Prototype: reopened 2026-12-29 (round 6, Deepen), awaiting owner feedback. Design A now works with real games. Previously closed 2026-12-28 in round 5 with design A chosen and Deepen skipped. Rounds 1 and 2 built and tested one design (Parts A and C); three designs were compared in round 4. Part B (categories, speed) not run
-- Architecture: a one-player design was approved 2026-12-28 after round 7, then reopened for the tech stack. Restarted from step 1 on 2026-12-29 for several users. Steps 1 to 3 finished 2026-12-29 with proposal C chosen; step 4 in progress, parts 1 and 2 finished
+- Architecture: a one-player design was approved 2026-12-28 after round 7, then reopened for the tech stack. Restarted from step 1 on 2026-12-29 for several users. Steps 1 to 3 finished 2026-12-29 with proposal C chosen; step 4 in progress, parts 1 to 3 finished
 - Specification: started 2026-12-28, paused at round 6. It describes the earlier one-player design and must be revised after architecture
 
 ## Artifacts
@@ -15,12 +15,13 @@
 - [requirements.md](requirements.md) (approved)
 - [prototype-evaluation.md](prototype-evaluation.md) (Part A and C results, Part B plan)
 - [design-decision.md](design-decision.md) (design A chosen)
-- [architecture.md](architecture.md) (round 28, draft)
+- [architecture.md](architecture.md) (round 30, draft)
 - [sync-design.md](sync-design.md) (step 4, part 1, accepted)
 - [analysis-speed-test.md](analysis-speed-test.md) (step 4, part 2, run; medium accepted)
 - [mistake-categories.md](mistake-categories.md) (step 4, part 2, accepted)
 - [category-accuracy-test.md](category-accuracy-test.md) (step 4, part 2, checked by two LLMs, not yet by a person)
 - [engine-change.md](engine-change.md) (step 4, part 2, accepted)
+- [queue-design.md](queue-design.md) (step 4, part 3, accepted)
 - [combining-plan.md](combining-plan.md) (approved and done)
 - [architecture-proposals.md](architecture-proposals.md) (steps 2 and 3, draft)
 - [architecture-round-3.md](architecture-round-3.md) (earlier design; its agreed chess rules still hold), [api-contracts.md](api-contracts.md) (for that design), [adrs/](adrs/)
@@ -125,6 +126,10 @@
 
 - 2026-12-29, owner, in chat: "bring it in": the combined version goes into the main folder, with nothing sent to GitHub. Not an instruction to start part 3.
 
+- 2026-12-29, owner, in chat: "Start part 3", to design the waiting line, fair turns and engine workers, with no production code.
+
+- 2026-12-29, owner, in chat: asked "what f we sacle up the engines to 4", then "Accept all": QU-1 to QU-5 and the smaller choices in queue-design.md, including 2 engines at the start and 4 later. Requirements revision 15. Not an instruction to start part 4.
+
 ## Decisions and process notes
 
 - 2026-12-22: Phases run by the main session. No specialist agents, independent critic or Arena used; discovery did not need them.
@@ -149,4 +154,4 @@
 
 ## Next action
 
-The two versions are combined and in the main folder; nothing was pushed to GitHub. Next is architecture part 3 (queue and engine workers), when the owner says so. Also waiting: the owner's feedback on the working prototype.
+The two versions are combined and in the main folder; nothing was pushed to GitHub. Part 3 is finished. Next is part 4 (data model and separation between users), when the owner says so. Also waiting: the owner's feedback on the working prototype.
