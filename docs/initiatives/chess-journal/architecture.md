@@ -1,280 +1,166 @@
 # Architecture
 
-Status: DRAFT, round 3, 2026-12-28. Updated for design A (Tabs). Inputs: [requirements.md](requirements.md), [design-decision.md](design-decision.md). Contracts: [api-contracts.md](api-contracts.md).
+Status: DRAFT, round 25, 2026-12-29. Step 1 (Understand, below) accepted by the owner on 2026-12-29. Step 2 accepted the same day. Step 3 ended with the owner choosing **proposal C** ([ADR-8](adrs/008-journal-on-the-phone.md)). **Now in step 4 of 5: Go into detail**, between parts 2 and 3. Part 1, [syncing](sync-design.md), and part 2, analysis, are accepted. See [architecture-proposals.md](architecture-proposals.md).
 
-## Context and requirement IDs
+Inputs: [requirements.md](requirements.md), [design-decision.md](design-decision.md) (design A). The earlier one-player design is kept in [architecture-round-3.md](architecture-round-3.md) and enters step 2 as one of the proposals.
 
-One player, a phone-first web app (S1, S2), games from two public APIs (FR-1, FR-2), and an engine that needs minutes of steady CPU per batch (FR-3, NFR-3). The engine work, not user traffic, shapes the system.
+## Questions for the owner (answered 2026-12-29)
 
-Facts used:
+The owner accepted the suggestions: invitation only, growing to about 100 users; each proposal states the server it needs at the start and at 100 users; the suggested offline behaviour; requirement changes settled here. The actual server is still unknown.
 
-- Lichess and Chess.com serve public games without a login (tested 2026-12-22).
-- Chess.com monthly archives return an ETag (checked 2026-12-28).
-- The Lichess puzzle file is 311 MB compressed and CC0 (checked 2026-12-28).
-- Stockfish 19 has Linux builds for x86-64 and ARM (checked 2026-12-28).
-- **Not measured:** analysis time, labelling accuracy, server cost.
+| ID | Question | Why it changes the design | Suggestion |
+| --- | --- | --- | --- |
+| Q1 | Growing to about 100 users, not on the first day (owner, 2026-12-29). Still open: can anyone sign up, or only people you invite? | Decides engine capacity, sign-up, password recovery, abuse protection and how much terms and licence work is needed first | Invite-only |
+| Q2 | Which server runs Coolify: processor, cores, memory, what else runs on it, and your monthly limit? | The engine needs steady processor time. Cores decide how long a new user waits | If not known yet, each proposal states the server it needs |
+| Q3 | What should the installed app do without a connection? | Ranges from almost nothing to storing games and puzzles on the phone and syncing later | Open, show what was already loaded, and keep unsent notes and puzzle results until back online. No notifications |
+| Q4 | Settle RI-12 to RI-17 here, or reopen refinement for a short round? | They change approved requirements | Settle them here. The owner has clarified that the product was always meant for several users, so this corrects the record rather than changing the target user |
 
-## Alternatives and selection
+## Decided by the owner (2026-12-29)
 
-| Shape | For | Against |
+TypeScript, SQLite, Coolify, Node.js with Hono, and an installable web app. Earlier decisions also stand: self-hosted Stockfish 19, design A, phone first, original PGN kept, optional notes, unlimited puzzles, no coach in the first version.
+
+These are constraints for every proposal. Also decided: one central database with a copy on the device ([ADR-7](adrs/007-central-database-device-copy.md)). Work is divided as in [ADR-8](adrs/008-journal-on-the-phone.md).
+
+## Confirmed by the owner (2026-12-29)
+
+- The server serves multiple users, growing to about 100; not on the first day. In each installed app, one user is signed in at a time.
+- The prototype showed one user only to try out the one-user flow. Design A therefore still stands as the flow each user sees.
+
+## Assumptions to correct
+
+- One person can be signed in on at most two devices, such as the phone app and a browser (owner, 2026-12-29). Another person can use the same device after a sign-out.
+
+- Each user has a private journal. Users cannot see each other's games, notes or progress.
+- There is no sharing, coaching or comparison between users.
+- You run the server. As its operator you could technically read stored data, including notes; the app would offer no screen for it.
+- Judging rules are the same for everyone (BR-11).
+- Each user can link one Chess.com and one Lichess username.
+
+## Main processes
+
+"New" marks what multiple users add.
+
+| ID | Process | Steps, end to end | New |
+| --- | --- | --- | --- |
+| P1 | Join and sign in | Get access → create account → sign in → install the app → sign out, or recover access | Nearly all of it: joining, recovery, removing a user |
+| P2 | Link a player | Enter username → look up → count games → confirm or cancel | Several people counting at once; two users may link the same player |
+| P3 | First import | Confirm → save up to 200 games → queue them, newest first → first game ready to review | One person's 200 games must not block everyone else |
+| P4 | Analyse a game | Take from queue → first pass → deeper pass → judge → categorise → save whole | Fair turns between users |
+| P5 | Daily check | Every linked player at least once in 24 hours → fetch new games → queue | Many players through the same platform limits |
+| P6 | Review a game | Home → game → step through mistakes → optional reason or note | Every read and write limited to its owner |
+| P7 | Practise | Next puzzle → move → result saved → next review date | Same |
+| P8 | See progress | Choose period and time control → trends, strengths, clock → games behind them | Same |
+| P9 | Change rules or engine | New rule version → re-label every stored game → one version visible | Touches everyone's games at once |
+| P10 | Leave | Unlink, export, or delete the journal, including while work is running | Must remove one person's data and leave all others intact, backups included |
+| P11 | Run the service | Deploy, back up, restore, notice failures | An outage or bad restore now affects other people |
+
+## Likely bottlenecks
+
+### B1. Engine time (largest)
+
+**Measured 2026-12-29 on a Mac, not on the server:** about 15 s (light), 48 s (medium) or 186 s (thorough) for a 40-move game; see [the test](analysis-speed-test.md). The owner chose **medium** the same day: 5.9 core-hours a day at 100 users, at this Mac's speed. The figures below were made before that and are arithmetic, not results: 200 games per new user (S3), and the engine running one game per core.
+
+100 is the size the design must reach, not the number on the first day. The starting number is not known.
+
+| Work, in core-hours | If a game takes 1 minute | If a game takes 5 minutes (the NFR-3 limit) |
 | --- | --- | --- |
-| **A. One small server: web app, worker and SQLite (proposed)** | Few parts, one backup, suits long engine jobs | One machine to maintain; down when it is down |
-| B. Managed web host, managed database, separate worker | Scales, less server care | More parts and accounts; the engine still needs its own machine |
-| C. Everything in the browser | No server cost | Stops when the page closes, so it fails FR-2 daily import; phone battery and speed |
+| One new user's first import, once | 3.3 | 16.7 |
+| Everyday use, 10 users | 0.5 a day | 2.5 a day |
+| Everyday use, 50 users | 2.5 a day | 12.5 a day |
+| Everyday use, 100 users | 5 a day | 25 a day |
+| Five new users joining each week, on top | 2.4 a day | 11.9 a day |
 
-A is enough for S1. The worker reaches the rest only through the database, so moving to B later means replacing the database layer and job queue, not the chess logic. See [ADR-1](adrs/001-single-server.md).
+One core gives at most 24 core-hours a day. Everyday use assumes 3 games per user per day, and five joining a week is an example; both are guesses.
 
-## System boundaries and data ownership
+So a small server can be enough at the start, but at 5 minutes a game one core cannot carry 100 users. The design must let engine capacity grow without a rebuild, and the real time per game decides when.
 
-```mermaid
-flowchart LR
-  Phone[Phone browser] -->|HTTPS, session cookie| Web[Web app]
-  Web --> DB[(Journal database)]
-  Web --> PZ[(Puzzle database, read-only)]
-  Worker[Worker] --> DB
-  Worker -->|UCI| SF[Stockfish 19]
-  Worker -->|public games| P[Chess.com and Lichess]
-```
+NFR-3 promises 5 minutes only "when the queue is empty". With 100 users the queue will often not be empty, so the promise needs rewording (RI-15).
 
-| Part | Owns | Must not |
+### Others
+
+| ID | Bottleneck | What is known | Affects |
+| --- | --- | --- | --- |
+| B2 | Platform limits are shared by all users, because every request comes from one server | Chess.com: one request at a time is unlimited, parallel ones may be refused, and it may block an app entirely [1]. Lichess: one request at a time, up to 25 games a second without a login [2][3]. Measured 2026-12-22: 200 Lichess games in 8 s | P2, P3, P5. Done in turn, ten people counting Lichess games together would wait up to about 80 s for the last one, and 100 first imports would take about 13 minutes of downloading |
+| B3 | SQLite allows one writer at a time | Reads continue during a write [4]. Normal writes here are small. Round 3 re-labels every game in **one transaction**, which would block all users' writes until it ends | P4, P6, P7, P9 |
+| B4 | Engine and web app compete for the same processor | Not measured. The engine uses all the time it is given | P6, P7, P8 on a small server |
+| B5 | Deploying | Coolify can briefly run the old and new containers together, but not for Docker Compose apps, which may have a short interruption [5]. Overlap could mean two workers at once | P3, P4, P11 |
+| B6 | One server only | SQLite's shared-write mode needs every process on the same computer [4], and Coolify does not allow an app with stored files on several servers [6] | Growth: more users means a bigger server, or engine work moved elsewhere |
+| B7 | Progress calculations | Resampling runs per user and category. Not measured; expected to be small | P8 |
+
+## What breaks in the round 3 design
+
+Found by reading it against the processes above. For step 2, not fixed here.
+
+- Deleting a journal also deletes **the backups**. With several users, one person leaving would erase everyone's backups (P10).
+- Restoring a backup would bring back a user who had deleted their data (P11).
+- A game is stored once per platform ID. Two users who played each other both need it, each from their own side (P3).
+- Settings are a single row, and accounts, attempts and review schedules have no owner (P6 to P8).
+- "Newest game first" across everyone lets one active user delay others (P4).
+- There is one account made by a setup command, with no way to join or recover access (P1).
+- Unlinking and changing rules pause shared work (P9, P10).
+
+## Requirement changes (applied 2026-12-29 as requirements revision 4)
+
+RI-1 to RI-10 concern chess definitions and are unaffected by the number of users. They stay open in [architecture-round-3.md](architecture-round-3.md) and return in step 4.
+
+| ID | Now | Proposed |
 | --- | --- | --- |
-| Phone app (NFR-5) | Display, piece movement, unsent note text. Notes save in the background and never block a task (BR-4) | Decide labels, schedules or trends |
-| Web app | Sign-in, notes, attempts, settings, reads | Run the engine or download games. It may make one short lookup to check that a username exists |
-| Worker | Import, analysis, labels, scheduled checks | Change notes or attempts |
-| Chess core (shared code, no I/O) | Rules, judging, categories, practice order, trends | Read the database or network |
-| Puzzle database | Filtered copy of Lichess puzzles | Hold any player data |
+| RI-11 | S1: one player, the owner | **Confirmed and applied 2026-12-29:** multiple users on one server, one signed in per app. Growing to about 100 users; how they get access still depends on Q1 |
+| RI-12 | FR-14, AC-20: one account, no public sign-up | One account per person, with a way to join, recover access and be removed |
+| RI-13 | AC-14: data cannot be read without access to the journal | Also: a signed-in user can never read or change another user's data |
+| RI-14 | BR-7: a game is stored once | A game appears once in each journal |
+| RI-15 | NFR-3: 5 minutes when the queue is empty; newest first | Newest first within each user, with turns between users. New games from existing users should not wait for someone's whole first import. The waiting time is shown |
+| RI-16 | FR-15, AC-21: delete the journal | Deletes only that person's account and data. It leaves the backups within 7 days (owner, 2026-12-29) |
+| RI-17 | S2: opens in the browser | Can also be installed on the phone, with offline behaviour from Q3. Signing out clears data stored on that device |
 
-Language: TypeScript throughout, so the phone, web app and worker share one chess core. chess.js (BSD-2-Clause) supplies the rules.
+If Q1 is "anyone who signs up", more is needed: proof that a player owns a linked username, abuse limits, and a review of platform terms, privacy duties and licences.
 
-## How design A maps to the system
+## Unknowns carried forward
 
-| Screen | Reads | Notes |
-| --- | --- | --- |
-| Home | One summary: mistakes to retry, newest games, top two things to work on | One request, so the first screen does not wait on four |
-| Games and review | Game list, one game with both sides' judgements | All positions arrive together, so stepping through moves needs no network |
-| Practise | Next puzzle, difficulty | "Practise this" in Progress asks for one category: own mistakes first, then its theme |
-| Progress | Trends, frequent mistakes, clock | Each category also opens the games behind it. AC-6 requires this; the design A prototype does not show it yet |
-| Account | Import preview, linked users, sign-out, export, delete | A platform that already has a linked user must be unlinked before linking another |
+- Analysis time on the real server. Time was measured only on a Mac.
+- **Open risk, accepted by the owner 2026-12-29: category accuracy (AC-5).** Checked by two other LLMs, not by a person. Before the app is built on these categories, a person should label mistakes, and the gap found in the 3-move limit should be fixed and tested on new games.
+- Size of the filtered puzzle data and of stored analysis.
 
-Building design A on this draft exposed three gaps, settled below:
+## Sources (read 2026-12-29)
 
-1. **Explanations.** The prototype shows hand-written sentences such as "Taking back at once lets White attack the knight". An engine does not produce these, and AI-written advice is out of scope. See "Explanations" (RI-9).
-2. **Difficulty.** The prototype offers "Easier / My rating level / Harder", while round 2 stored only a rating. See "Difficulty" (RI-10).
-3. **Practice by category.** Round 2 could ask for a theme but not for own mistakes in one category. Added to the contract.
+1. [Chess.com Published Data API](https://www.chess.com/news/view/published-data-api), "Rate Limiting"
+2. [Lichess API specification](https://raw.githubusercontent.com/lichess-org/api/master/doc/specs/lichess-api.yaml), "Rate limiting"
+3. [Lichess API, games by user](https://raw.githubusercontent.com/lichess-org/api/master/doc/specs/tags/games/api-games-user-username.yaml)
+4. [SQLite: Write-Ahead Logging](https://sqlite.org/wal.html)
+5. [Coolify: Rolling updates](https://coolify.io/docs/knowledge-base/rolling-updates)
+6. [Coolify: Persistent storage](https://coolify.io/docs/knowledge-base/persistent-storage)
 
-## Domain model, states and invariants
+## Step record
 
-| Entity | Identity | Notes |
-| --- | --- | --- |
-| Import preview | preview ID | Player found, fetched games, expiry time. Temporary |
-| Linked account | link ID | One active username per platform. A new username gets a new link ID |
-| Game | platform + platform game ID | Original PGN, never changed; end time, colour, time class, ratings |
-| Analysis | game + analysis profile | Engine facts for every position; never edited |
-| Label set | game + analysis + rule version | Judgements and categories; can be rebuilt |
-| Reflection | game + move number | Reason and note |
-| Puzzle | `own:game:move` or `lichess:id` | |
-| Attempt | client-made ID | First move played, result and time; never edited |
-| Review schedule | puzzle | Streak and next date |
-| Settings | single row | Chosen difficulty level and the puzzle rating it was fixed at, or empty for the default |
-
-**Engine facts and judgements are separate** ([ADR-2](adrs/002-facts-and-labels.md)). Changing a rule re-labels games without running the engine again. Changing the engine or its settings needs a new analysis.
-
-### Game states
-
-| From | Event | To |
-| --- | --- | --- |
-| (new) | Imported, standard game with moves | Queued |
-| (new) | Variant or no moves | Skipped, with reason |
-| Queued | Worker takes it; the try is counted now | Analysing (time-limited claim) |
-| Analysing | Result saved | Ready |
-| Analysing | Worker stops, claim expires | Queued |
-| Queued | Three tries already used | Failed, with a retry button; the queue moves on |
-
-### Invariants
-
-| ID | Rule | Covers |
-| --- | --- | --- |
-| I-1 | One game per platform and platform ID, enforced by the database | BR-7, AC-2 |
-| I-2 | An analysis is saved whole in one transaction, or not at all | NFR-2, AC-15 |
-| I-3 | Reflections and attempts point to a game and move, never to a label, so re-labelling cannot lose them | BR-5, FR-13 |
-| I-4 | One rule version is active. To change it, pause analysis, re-label every game from stored facts in one transaction, then resume | BR-11, AC-23 |
-| I-5 | Trends use only games with the active analysis profile and rule version. While games are being redone, the screen says so | BR-2 |
-| I-6 | A chance is decided from the position alone, before looking at the move played | FR-7, BR-10 |
-| I-7 | Trend code cannot read attempts | BR-8, AC-18 |
-| I-8 | Sending the same attempt twice records it once | NFR-2 |
-| I-9 | The worker saves a result only if the exact link ID (imports) or the game and its claim (analysis) still exist, checked in the same transaction | AC-21, NFR-2 |
-| I-10 | Removing a game also removes its analysis, labels, notes, own-mistake puzzles, attempts and schedules | AC-21 |
-| I-11 | The import marker moves only after a complete run, so an interrupted import repeats rather than leaving gaps | NFR-2 |
-| I-12 | No game enters the journal, and no analysis starts, before the player confirms the user | FR-18, AC-26 |
-
-## Main flows
-
-### Confirm before importing (FR-18)
-
-1. The web app looks up the username and shows who was found, or a clear error.
-2. The worker fetches the period's games into a temporary **preview** and shows a running count. Neither platform offers a direct count for the last 3 months, so the games must be fetched to count them.
-3. The player confirms: the preview becomes a linked account with its games, in one step, without downloading again. Or cancels: the preview is deleted.
-
-A preview is not part of the journal: it is never analysed, listed, exported or counted. It is deleted on cancel or after 30 minutes. The count asks for one game beyond the 200 limit, so the app can say "only the newest 200".
-
-Measured on 2026-12-28 with two very active accounts: Lichess took 8 s to count to 201; three Chess.com months took 1 s.
-
-**Wrong player after confirming:** Unlink appears beside the import result and in Account. It works while games are importing or being analysed (I-9), and "Remove games" clears everything from that user (I-10).
-
-### Import (FR-1, FR-2)
-
-- Runs when requested and every 6 hours, leaving several tries inside the 24-hour limit.
-- **Chess.com:** one request at a time; read months from the last import onwards; use ETags to skip unchanged ones.
-- **Lichess:** ask for games since the last import, with a one-day overlap. That filter uses the start date, so long correspondence games would be missed; a daily sweep of recent correspondence games covers this. *Confirmed 2026-12-28 with one 5-day game: excluded when asking from its midpoint, included from its start.*
-- A 429 or outage delays the next try with growing gaps. Existing data stays usable.
-- Lichess evaluations are ignored, so every game is judged by the same engine settings.
-
-### Analysis (FR-3, NFR-3)
-
-See [ADR-3](adrs/003-analysis-method.md).
-
-1. **First pass:** every position, at least two best moves, fixed node budget.
-2. **Find chances:** run the detectors on the best lines of each of the player's positions, without looking at the move played.
-3. **Second pass:** a larger budget and at least four candidate moves for every chance, found or missed, and every position where a move by either side lost about 7 points or more. The move played is always scored at the same budget as the best move.
-4. **Judge:** convert scores to winning chance and apply BR-1 to both players. A chance is *found* if the player's move achieves the same gain, even if it is not the engine's first choice.
-5. **Categorise** the player's own mistakes. Save everything at once.
-
-Newest game first. One thread per engine process, with engine memory cleared before each game. The analysis profile records the engine build, node budgets, memory size and candidate count. More CPU cores means more games at once, not faster single games.
-
-**Categories (proposed definitions, RI-5).** If several fit, choose the one that explains most of the loss.
-
-| Category | Meaning | Lichess theme |
-| --- | --- | --- |
-| Missed mate | A forced mate was available and not played | `mate` |
-| Missed tactic | A winning tactic was available and not played | The matching theme, such as `fork` |
-| Hanging piece | The move left the player's own piece to be taken for free | `hangingPiece`, shown as "Spot free pieces". It trains taking the opponent's loose pieces, not protecting your own (checked 2026-12-28), so own mistakes come first |
-| Opening, endgame | None of the above, by game stage (RI-4) | `opening`, `endgame` |
-| Uncategorised | None of the above | None |
-
-The Lichess `opening` and `endgame` themes are tactics from those stages, not opening or endgame theory (checked 2026-12-28).
-
-A mistake that allows an opponent's tactic is uncategorised for now, unless it simply loses a piece.
-
-### Practice (FR-10 to FR-12, FR-16)
-
-- The second pass stores every move about as good as the best (within 3 points) for own-mistake puzzles (BR-6). A position with more than three such moves makes no puzzle.
-- Lichess puzzles come from a local filtered copy, so there is no request limit or outage during practice ([ADR-5](adrs/005-local-puzzles.md)).
-- If a rule change means a move is no longer a mistake, its puzzle leaves the line; its past attempts are kept.
-- "Another puzzle" sends the skipped IDs, so the same one is not offered again.
-- A wrong first move counts as a fail, even if solved later. A solve before the due date is extra practice and does not advance the schedule; a fail always restarts it.
-
-### Difficulty (FR-16, AC-19)
-
-- **My rating level** is the default. It follows the player's rating.
-- **Easier** and **Harder** are 300 puzzle-rating points below and above that level. The resulting number is fixed when chosen, so it never moves by itself, even if the player's rating changes.
-- Choosing "My rating level" returns to the default. The 300 points is a proposal, not measured.
-
-### Explanations (AC-4, AC-18)
-
-Each explanation is a fixed sentence filled in by the detector that chose the category, plus the better line. No AI is involved.
-
-| Category | Example |
+| Step | Status |
 | --- | --- |
-| Missed mate | "Mate in 1 was available: Qxf7." |
-| Missed tactic | "Nc7 forks the king and the rook." |
-| Hanging piece | "This left your knight on e4 undefended." |
-| Opening, endgame, uncategorised | "Better was Nf6. This cost 10 points of winning chance." |
+| 1. Understand | Accepted by the owner, 2026-12-29 |
+| 2. Propose | Accepted by the owner, 2026-12-29. B and the first C by separate architect agents; A and the revised C by the main session |
+| 3. Compare | Done by the main session; the owner chose C, 2026-12-29 |
+| 4. Go into detail | In progress; parts below |
+| 5. Prove it | Not started |
 
-So opening mistakes say what was better, not why. Fuller reasons belong to the later coach. A wrong category would also give a wrong sentence, which raises the importance of AC-5.
+## Parts for step 4 (riskiest first)
 
-### Progress (FR-6, FR-7, BR-3)
-
-- Compares a chosen period with the equal period before it, within one time class.
-- Uses resampling of whole games to get a 90% range for the change, because mistakes cluster within games. A label appears only if that range excludes zero and both periods have 20 games.
-- The resampling seed is fixed, so a label cannot flicker between visits.
-- Labels are not re-checked after every game. They are checked after every 10 new games and must hold at two checks in a row (RI-6).
-
-**Evidence for the checkpoint rule.** Simulated on 2026-12-28: 4,000 runs, 20 against 20 games, 60 further games, 1 mistake per game on average, using a simple normal test instead of resampling.
-
-| True change | Label ever shown, checking after every game | Label ever shown, checkpoint rule |
-| --- | --- | --- |
-| None | 78% (all false) | 6% (all false) |
-| 30% fewer mistakes | 84% | 11% |
-| 50% fewer mistakes | 92% | 23% |
-
-The cost is that real improvement is often not labelled with small samples, so counts and the trend line must always be visible. Longer periods should detect more; that has not been simulated for this rule.
-
-### Coach readiness (FR-13)
-
-One internal read returns a mistake with its game, position, category, clock, reason, note and attempts (AC-13). Nothing is sent outside (NFR-1).
-
-## Failure behaviour
-
-| Failure | Player sees | System does |
-| --- | --- | --- |
-| Platform down or limiting | "Could not reach…", last check time | Retries later |
-| Username no longer exists | Message on the account | Stops retrying until changed |
-| Engine crash | Game still waiting | Retries, then Failed |
-| Phone offline during a puzzle | "Not saved yet" | Resends with the same ID |
-| Unlink during import or analysis | Unlinked | Late results are discarded (I-9) |
-| Restore from backup | Anything deleted since the backup may return | Setup guide says so; the player must delete it again |
-| Server lost | App unavailable | Restore the latest backup, then re-import newer games |
-
-## Security and privacy
-
-- One account created during setup; no sign-up page (FR-14). See [ADR-6](adrs/006-sign-in.md).
-- Every route except sign-in needs a session. Sign-out deletes it on the server.
-- HTTPS only; state-changing requests check their origin; sign-in attempts are slowed after failures.
-- Notes never appear in logs. The only outside services contacted are the two chess platforms and the backup store.
-- Outgoing requests use a generic app name with no personal details.
-- Nightly encrypted backup, kept 7 days. **Delete journal** stops the worker and any backup, deletes the data, then deletes the backups. It reports success only when all of that is confirmed (AC-21).
-
-## Verification
-
-| Covers | Method |
+| Part | Status |
 | --- | --- |
-| BR-1, BR-9, BR-10, BR-12, AC-12, AC-19, AC-22 | Unit tests on the chess core |
-| AC-1, AC-2 | Importer tests with recorded responses, plus a live check |
-| AC-26 | Cancel or let a preview expire; the journal must be unchanged. Confirm; the games saved must match the count shown |
-| AC-21 | Unlink mid-import and mid-analysis with "Remove games"; nothing from that user may remain |
-| AC-15 | Stop the worker mid-game; expect one complete analysis |
-| AC-18 | Add many attempts; trend output must be identical |
-| AC-7 | Simulated players with no change over a growing history; count false labels |
-| AC-14, AC-20 | Request every route without a session |
-| AC-21 | Export, delete, then search the database and backups |
-| AC-23 | Switch rule version; no game keeps the old one |
-| AC-5, AC-16 | Prototype Part B, then repeat on the chosen server |
-| FR-7 | In Part B, run the second pass on a random sample of skipped positions and count chances the first pass missed |
-| AC-17, AC-24, AC-25 | Keyboard, 320 px and real-phone checks |
+| 1. [Syncing](sync-design.md) | Accepted by the owner, 2026-12-29 |
+| 2. Analysis: speed test, two passes, categories, re-analysis after an engine change | [Speed test](analysis-speed-test.md) run and medium accepted 2026-12-29. [Categories](mistake-categories.md) accepted 2026-12-29. [Accuracy test](category-accuracy-test.md) on 50 mistakes: checked by two other LLMs on 2026-12-29 (38 and 31 of 50 the same as the app), not yet by a person (open risk). **Part finished:** [engine change](engine-change.md) accepted 2026-12-29 |
+| 3. Queue and engine workers: fair turns, late results | Not started |
+| 4. Data model and separation between users | Not started |
+| 5. Accounts, invitations and recovery | Not started. Decided 2026-12-29: the owner has access first, and every user can invite others. People sign in by emailed link, without passwords, so an email-sending service is needed. Open: see "For part 5" below |
+| 6. Imports and platform limits | Not started |
+| 7. Progress and practice rules, with RI-1 to RI-10 (RI-4, RI-5 and RI-9 were settled with categories in part 2) | Not started |
+| 8. Deploying, backups, restore and alerts | Not started |
 
-## Requirement impacts for the owner
+## For part 5: signing in by emailed link
 
-These need your decision; the design does not settle them silently.
+Decided by the owner on 2026-12-29. It replaces the earlier working assumption of no email service, with passwords and reset links sent by the owner. Not designed yet. To settle in part 5:
 
-| ID | Issue | Recommendation |
-| --- | --- | --- |
-| RI-1 | BR-9 puts all recent mistakes before due repeats. In testing, 595 puzzles queued, so repeats and same-theme puzzles might never appear | Up to 10 newest mistakes first, then due repeats, then theme puzzles, then older mistakes. Still no limit |
-| RI-2 | BR-10 needs "chances", which exist only for tactics and mates. Openings and endgames could never be a strength | Accept for the first version |
-| RI-3 | "Time trouble" and "moved too fast" have no definition | Under 10% of starting time left; under 1% of starting time spent on the move |
-| RI-4 | "Opening" and "endgame" have no definition | First 10 moves; and when each side has at most a queen, or a rook and one minor piece |
-| RI-5 | Mistake categories were named but never defined | Use the definitions under "Categories" above |
-| RI-6 | Re-checking progress after each game shows false changes most of the time | Check every 10 games, require two checks in a row, and at least 10 chances per period (or 10 mistakes across both periods) |
-| RI-7 | "Difficult good moves" (FR-4) has no definition | The only good move, not forced, not a simple recapture, and not found by a very small engine search |
-| RI-8 | "Weakness" has no definition, and endgame errors per 100 of *all* moves rise just by reaching more endgames | Rank weaknesses by total winning chance lost per game. Count opening and endgame errors per 100 moves in that stage |
-| RI-9 | The prototype shows hand-written reasons for each mistake, which the first version cannot produce | Use fixed sentences from the detectors (see "Explanations"); leave fuller reasons to the coach |
-| RI-10 | FR-16 does not say how difficulty is chosen | Three levels, as in design A; Easier and Harder are 300 points either side and stay fixed |
-
-## Risks
-
-| Risk | Handling |
-| --- | --- |
-| Categories may be wrong too often (AC-5) | Part B **before** building progress or theme matching. Fallback: fewer, broader categories |
-| Analysis may be too slow on a cheap server | Part B timing; lower the budget and recheck accuracy |
-| With 6 categories, each at 90% confidence, about 47% of checks could show at least one false change if nothing changed (1 − 0.9⁶, assuming independence) | RI-6 reduces this; show counts beside every label and re-test with six categories |
-| Platforms may change their APIs | Each importer is separate; original PGNs are kept |
-| Public release later | Needs accounts, terms review and licence review |
-
-## Review record
-
-An independent critic (software-architect agent, fresh context) reported 12 findings on 2026-12-28. All 12 were accepted, with changes above and in the contracts. The main session re-ran the false-label claim and reproduced it (78% here, 80% in the critic's run). Accuracy and speed remain unmeasured.
-
-Round 3 (2026-12-28) compared the draft with design A. It was done by the main session without a new independent critic, because it added no new component or risk; the gaps it found are listed under "How design A maps to the system".
-
-## ADR references
-
-[1 Single server](adrs/001-single-server.md) · [2 Facts and labels](adrs/002-facts-and-labels.md) · [3 Analysis method](adrs/003-analysis-method.md) · [4 Own detectors and board](adrs/004-own-detectors-and-board.md) · [5 Local puzzles](adrs/005-local-puzzles.md) · [6 Sign-in](adrs/006-sign-in.md)
+- **Which email service:** cost, where it stores data, and what it keeps. It will see each person's email address and sign-in link.
+- **iPhone:** an emailed link may open in the browser instead of the installed app, so the person could be signed in in the wrong place. Not verified. A short code to type into the app would avoid this, but the owner turned a code down in another session, so ask again only if a check confirms the problem.
+- **Link rules:** how long a link works, single use, and mail scanners that open links before the person does.
+- **Limits:** how many sign-in emails and invitations one person can send.
+- **Recovery:** what happens when someone loses access to their email address.
+- **If the email service is down:** nobody new can sign in; people already signed in are not affected.
+- **Sign-in library:** Better Auth, proposed in the main project folder, or our own code.

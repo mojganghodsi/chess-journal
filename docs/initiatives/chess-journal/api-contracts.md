@@ -1,6 +1,6 @@
 # API/interface contracts
 
-Status: DRAFT, round 3, 2026-12-28. See [architecture.md](architecture.md).
+Status: DRAFT, round 3, 2026-12-28. Belongs to the [round 3 design](architecture-round-3.md), which assumes one player; it will be revised after a solution is chosen.
 
 ## Consumers and general rules
 

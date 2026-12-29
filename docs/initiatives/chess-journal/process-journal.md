@@ -2,6 +2,8 @@
 
 Covered up to: 2026-12-28 14:48
 
+Added separately: one decision from 2026-12-29 21:17. The other rounds of 29 December are not journalled yet, so the table, patterns and open threads below do not include that day.
+
 Sources: the project's saved conversations (`f52738eb` main work, `061f61ef` process changes, `e2bcb0ed` journal), and the files in this folder, `.claude/commands/`, `templates/` and [AGENTS.md](../../../AGENTS.md). Two more saved conversations (`b8af30f3`, `e24b0b9a`) are copies of the main one up to 28 December 10:05, so their rounds are counted once. Times are local.
 
 This records how you worked. It approves nothing. Obvious typos in quotes are fixed.
@@ -167,6 +169,20 @@ This records how you worked. It approves nothing. Obvious typos in quotes are fi
 - **You:** "I also reduced prototype to one design again".
 - **Came back:** this entry, and a check of the files. At 14:48 the [prototype command](../../../.claude/commands/prototype.md) and [AGENTS.md](../../../AGENTS.md) still ask for three designs, and all three design folders are still there. Design A is the only one carried forward.
 - **Changed:** no rule yet. It is not clear whether you mean choosing design A, or going back to one design as the rule.
+
+### 2026-12-29
+
+**21:17, Architecture, plain reply: engine level chosen**
+- **Before:** the speed test compared three levels of how hard Stockfish thinks about each move: light, medium and thorough. The agent recommended medium. At 21:15 you asked what medium means, and it was explained.
+- **You:** "Accept medium".
+- **Decided:** medium is the engine level. Stockfish looks at 300,000 positions for every move, then 1,500,000 for the important ones.
+- **Why, as the agent argued it.** You accepted without adding a reason of your own:
+  - *Fewer false mistakes:* about 2% of what medium reported, against about 8% for light. A false one would become a wrong journal entry and a wrong puzzle.
+  - *Fast enough:* a 40-move game typically took 48 seconds on your Mac; the promise is 5 minutes.
+  - *Why not light:* it took 15 seconds and passed the agreed rule, because all three levels found the same 15 of 15 sampled mistakes. It lost on false mistakes.
+  - *Why not thorough:* it took about 3 minutes and found no more of the sampled mistakes.
+- **Known limits:** the sample was small, and the real server has not been timed.
+- **Changed:** recorded in [the speed test](analysis-speed-test.md), [ADR-3](adrs/003-analysis-method.md) and [initiative.md](initiative.md). Draft [mistake categories](mistake-categories.md) followed; you have not approved them.
 
 ## How you work
 

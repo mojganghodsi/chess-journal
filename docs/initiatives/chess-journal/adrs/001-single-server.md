@@ -1,6 +1,6 @@
 # ADR-1: One server with SQLite
 
-- Status: proposed
+- Status: SQLite on one server accepted by the owner, 2026-12-29; the process split is superseded by [ADR-8](008-journal-on-the-phone.md)
 - Date: 2026-12-28
 - Related requirements: S1, FR-2, FR-3, NFR-2, FR-15
 

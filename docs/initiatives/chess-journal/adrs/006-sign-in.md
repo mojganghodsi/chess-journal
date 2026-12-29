@@ -1,6 +1,6 @@
 # ADR-6: One account with a password and server sessions
 
-- Status: proposed
+- Status: password part replaced on 2026-12-29: the owner chose sign-in by emailed link, for several users. A new ADR follows in architecture step 4, part 5. The session cookie part is still proposed
 - Date: 2026-12-28
 - Related requirements: FR-14, AC-14, AC-20
 
