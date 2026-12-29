@@ -99,7 +99,7 @@ Actions the server already has are recognised by their ID. This can recover note
 - The phone's copy is stored per user. If the signed-in user differs from the copy's owner, the copy is not opened.
 - **Sign-out** first tries to send waiting items and warns if some remain. Then it clears the copy, the waiting list and the puzzle pack.
 - **Sign-out while offline** clears the phone at once. The browser cannot remove the protected session cookie itself, so the app remembers to end the session and does that before anything else at the next connection.
-- **Session ended or password reset:** the copy is locked, not shown, and waiting items are kept until the same user signs in.
+- **Session ended:** the copy is locked, not shown, and waiting items are kept until the same user signs in.
 - **Account deleted:** the copy is cleared at the next contact. Until then it stays on the phone.
 - **Unlink with "remove games":** removed from the user's other devices at their next sync.
 - Sync answers are never stored in the browser's general cache.

@@ -1,6 +1,6 @@
 # Architecture
 
-Status: DRAFT, round 26, 2026-12-29. Step 1 (Understand, below) accepted by the owner on 2026-12-29. Step 2 accepted the same day. Step 3 ended with the owner choosing **proposal C** ([ADR-11](adrs/011-journal-on-the-phone.md)). **Now in step 4 of 5: Go into detail**, between parts 2 and 3. Part 1, [syncing](sync-design.md), and part 2, analysis, are accepted. See [architecture-proposals.md](architecture-proposals.md).
+Status: DRAFT, round 28, 2026-12-29. Step 1 (Understand, below) accepted by the owner on 2026-12-29. Step 2 accepted the same day. Step 3 ended with the owner choosing **proposal C** ([ADR-11](adrs/011-journal-on-the-phone.md)). **Now in step 4 of 5: Go into detail**, between parts 2 and 3. Part 1, [syncing](sync-design.md), and part 2, analysis, are accepted. See [architecture-proposals.md](architecture-proposals.md).
 
 Inputs: [requirements.md](requirements.md), [design-decision.md](design-decision.md) (design A). The earlier one-player design is kept in [architecture-round-3.md](architecture-round-3.md) and was proposal A in step 2.
 
@@ -160,8 +160,9 @@ Decided by the owner on 2026-12-29. It replaces the earlier working assumption o
 - **Which email service:** cost, where it stores data, and what it keeps. It will see each person's email address and sign-in link.
 - **iPhone:** an emailed link opens in the browser, which may not share its sign-in with the app on the home screen. Not tested. The owner turned down a short code on 2026-12-29. The idea to test first: confirm in the browser, and the waiting app signs itself in (AC-28).
 - **Link rules:** how long a link works, single use, and mail scanners that open links before the person does.
-- **Limits:** how many sign-in emails and invitations one person can send, and how many accounts the server accepts. Another session suggested at most 10 (AC-27), never confirmed by the owner; the design must reach about 100. Suggested: a setting that starts at 10.
-- **Removing a user:** the owner wanted no administrator. Whoever runs the server could still do it directly in the database.
+- **Limits:** how many sign-in emails and invitations one person can send, and how many accounts the server accepts. The design must reach about 100 (owner).
+- **Removing a user (decided 2026-12-29):** no administrator screen; whoever runs the server uses a simple command there. To design: what it deletes, and what happens to the copy on that person's phone.
+- **Two devices on an iPhone:** the browser and the installed app may count as two, so signing in by link could use both places (AC-32).
 - **Recovery:** what happens when someone loses access to their email address.
 - **If the email service is down:** nobody new can sign in; people already signed in are not affected.
 - **Sign-in library:** Better Auth, proposed in [ADR-9](adrs/009-multi-user-sign-in.md), or our own code.

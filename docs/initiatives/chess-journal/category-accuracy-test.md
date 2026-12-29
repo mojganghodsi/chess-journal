@@ -7,13 +7,13 @@ Status: **APPROVED for a first round of 50 mistakes, labelled by the owner (2026
 - 50 mistakes instead of 100 to 130, picked at random from the **owner's own** mistakes in the test games. "Other" ones are included as they come.
 - With 50 labels the margin is about 11 points either way, and wider once "Other" is left out. Only a very good or very bad result says anything.
 - One answer per mistake. The optional second category and tactic name are left out to keep it short.
-- The page also offers "I lost a pawn for nothing", a type the owner added in another session, so that the answers stay usable for both versions of the rules. It counts as "Hanging piece", which includes pawns since 2026-12-29.
+- The page also offers "I lost a pawn for nothing", a type the owner added in another session, so that the answers stay usable for both versions of the rules. It is a category of its own (owner, 2026-12-29).
 - The page is adapted from the labelling page of that other session.
 
 ### Progress, 2026-12-29
 
 - 60 public Lichess games downloaded; 55 had at least 20 half-moves. 20 were used to adjust the rules and 20 others for the test.
-- The rules were frozen before any test result was looked at; a checksum confirmed that they had not changed. They were changed once afterwards, when the owner added pawns to "Hanging piece", and frozen again. That was before any label was given, and without looking at the app's answers for the test games. The 50 positions stayed the same.
+- The rules were frozen before any test result was looked at; a checksum confirmed that they had not changed. They were changed once afterwards, to recognise lost pawns, and frozen again. Lost pawns were first counted under "Hanging piece", then as their own category; this changes only the name. That was before any label was given, and without looking at the app's answers for the test games. The 50 positions stayed the same.
 - The owner decided afterwards that missing a mate in 3 or fewer while still winning is always a mistake. Such moves are not in this sample, which holds only moves that lost 10 points or more. The rule is exact, so it needs an automatic check rather than labels.
 - The test games hold 75 mistakes by the owner; 50 were picked at random. **Labels: waiting for the owner.**
 - **Engine work:** 33% of positions needed the second pass, against 22% in the speed test. A 40-move game took about 77 s with four games at once. One game alone was not timed.
@@ -39,7 +39,7 @@ Asked for by the owner on 2026-12-29. The same 50 positions, with the same label
 - At least one of these 8 looks like a real gap in the app's rules: a win of material that takes slightly longer than the 3-move limit. **The rules were not changed**, because fixing them with test positions would spoil the test. Any fix needs new games to test it.
 - Agreement is not accuracy. Neither side is known to be right.
 
-**A second LLM, received 2026-12-29** (not said which). "Lost a pawn" counts as "Hanging piece" in both.
+**A second LLM, received 2026-12-29** (not said which). The app found no "Lost a pawn" among the 50; this LLM found 2, which the app called "Other". The totals are the same whether pawns are a category of their own or not.
 
 | Compared with the app | Same label |
 | --- | --- |
@@ -77,7 +77,7 @@ Everything goes in a temporary folder outside the project. The username goes onl
 4. **Pick at random** from both players' mistakes until 100 have a category, plus up to 30 "Other" met on the way. If 20 games do not give 100, add games, up to 20 more.
 5. **Label.** A simple page on this Mac shows one mistake at a time, in random order:
    - the board before the move, the move played, the better line and the opponent's best reply, all of which can be stepped through;
-   - the question "What went wrong?", with the five categories and "Not sure";
+   - the question "What went wrong?", with the categories and "Not sure";
    - optionally, a second category that also fits, and the tactic's name.
 
    It never shows the app's answer. Answers are saved as you go.

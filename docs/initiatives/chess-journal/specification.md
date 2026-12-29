@@ -2,7 +2,7 @@
 
 Status: DRAFT, round 6, 2026-12-29. PAUSED: architecture was reopened for the tech stack, which this document must then include. Not approved. Nothing may be built from it until the owner approves it.
 
-> **Older than the current architecture.** This draft describes the one-player design. Since then the owner chose a design for several users ([architecture.md](architecture.md)) and changed some rules ([requirements.md](requirements.md), revision 11). It must be revised after architecture.
+> **Older than the current architecture.** This draft describes the one-player design. Since then the owner chose a design for several users ([architecture.md](architecture.md)) and changed some rules ([requirements.md](requirements.md), revision 14), such as unlinking, which now asks whether to keep or remove games and offers no export. It must be revised after architecture.
 
 This document ties the approved documents together. Where wording differs, [requirements.md](requirements.md) decides what the app does, then [architecture.md](architecture.md) and [api-contracts.md](api-contracts.md) decide how. A conflict is a defect to report, not to settle in code.
 

@@ -1,6 +1,6 @@
 # Combining the two folders
 
-Status: **Approved by the owner on 2026-12-29 ("Save and combine").** Steps 1 to 3 done; step 4, the owner's review, is open. The main folder is unchanged.
+Status: **Approved by the owner on 2026-12-29 ("Save and combine").** Done: the owner reviewed it and said "bring it in" the same day.
 
 - **Main folder:** `chess-journal`, branch `main`, with uncommitted work from other sessions (last change 29 December, 17:58).
 - **This folder:** the worktree of this session, branch `claude/architecture-phase-restart-f0a9be`, also uncommitted. It started two commits before the current `main`.
@@ -32,7 +32,7 @@ Status: **Approved by the owner on 2026-12-29 ("Save and combine").** Steps 1 to
 **Newer decisions from this folder that replace the main folder's:**
 
 - Unlinking asks whether to keep or remove the games.
-- Pawns count under "Hanging piece", not as a separate category.
+- ~~Pawns count under "Hanging piece".~~ Corrected by the owner afterwards: "Lost a pawn" is its own category, as in the main folder.
 - Medium engine level; the whole journal on the phone; at most two devices; backup clean-up within 7 days; growing to about 100 users.
 
 **Clashes to raise in their own part, not now:**

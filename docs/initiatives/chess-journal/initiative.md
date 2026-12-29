@@ -2,7 +2,7 @@
 
 - Owner: project owner (requester)
 - Goal: turn a player's Chess.com and Lichess games into a lasting record of strengths, weaknesses and progress, with matching puzzles
-- Current phase: Architecture, round 26, step 4 of 5 (Go into detail), between parts 2 and 3, open
+- Current phase: Architecture, round 28, step 4 of 5 (Go into detail), between parts 2 and 3, open
 - Discovery: direction confirmed by owner; target user carried forward as an assumption
 - Refinement: approved 2026-12-22, including revision 2; revisions 3 to 7 added 2026-12-28 and 2026-12-29 at the owner's request, without reopening the phase. Reopened 2026-12-29 for multiple users (revision 8 approved the same day; revision 9 draft). Its open points (limits for accounts and links) moved to architecture part 5
 - Prototype: reopened 2026-12-29 (round 6, Deepen), awaiting owner feedback. Design A now works with real games. Previously closed 2026-12-28 in round 5 with design A chosen and Deepen skipped. Rounds 1 and 2 built and tested one design (Parts A and C); three designs were compared in round 4. Part B (categories, speed) not run
@@ -15,13 +15,13 @@
 - [requirements.md](requirements.md) (approved)
 - [prototype-evaluation.md](prototype-evaluation.md) (Part A and C results, Part B plan)
 - [design-decision.md](design-decision.md) (design A chosen)
-- [architecture.md](architecture.md) (round 26, draft)
+- [architecture.md](architecture.md) (round 28, draft)
 - [sync-design.md](sync-design.md) (step 4, part 1, accepted)
 - [analysis-speed-test.md](analysis-speed-test.md) (step 4, part 2, run; medium accepted)
 - [mistake-categories.md](mistake-categories.md) (step 4, part 2, accepted)
 - [category-accuracy-test.md](category-accuracy-test.md) (step 4, part 2, checked by two LLMs, not yet by a person)
 - [engine-change.md](engine-change.md) (step 4, part 2, accepted)
-- [combining-plan.md](combining-plan.md) (approved; combining done, waiting for the owner's review)
+- [combining-plan.md](combining-plan.md) (approved and done)
 - [architecture-proposals.md](architecture-proposals.md) (steps 2 and 3, draft)
 - [architecture-round-3.md](architecture-round-3.md) (earlier design; its agreed chess rules still hold), [api-contracts.md](api-contracts.md) (for that design), [adrs/](adrs/)
 - [specification.md](specification.md) (draft, paused, older than the architecture)
@@ -115,6 +115,16 @@
 
 - 2026-12-29, owner, in chat: "Save and combine": both folders saved as local commits and combined on this session's branch, with nothing sent to GitHub.
 
+- 2026-12-29, owner, in chat: "no need for export", about offering an export before unlinking removes games. Requirements revision 12. Exporting from Account stays.
+
+- 2026-12-29, owner, in chat: "pawn loss should have its own category as recently agreed on". Corrects the entry above that counted pawns under "Hanging piece"; the main session had misread "ok add it". Requirements revision 13.
+
+- 2026-12-29, owner, in chat: "that is the plan", about growing to about 100 users. The suggested limit of 10 accounts is dropped.
+
+- 2026-12-29, owner, in chat: "Agree to all three": the bigger loss decides between two categories; a user is removed with a command on the server, without an administrator screen; "Other" mistakes lead to puzzles from the same phase. Requirements revision 14.
+
+- 2026-12-29, owner, in chat: "bring it in": the combined version goes into the main folder, with nothing sent to GitHub. Not an instruction to start part 3.
+
 ## Decisions and process notes
 
 - 2026-12-22: Phases run by the main session. No specialist agents, independent critic or Arena used; discovery did not need them.
@@ -139,4 +149,4 @@
 
 ## Next action
 
-The owner reviews the combined files on this branch. After a separate yes they go into the main folder; nothing is pushed to GitHub without another yes. Then architecture part 3 (queue and engine workers). Also waiting: the owner's feedback on the working prototype.
+The two versions are combined and in the main folder; nothing was pushed to GitHub. Next is architecture part 3 (queue and engine workers), when the owner says so. Also waiting: the owner's feedback on the working prototype.

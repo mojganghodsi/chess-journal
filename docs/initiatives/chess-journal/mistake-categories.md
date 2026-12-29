@@ -1,6 +1,6 @@
 # Mistake categories in detail
 
-Status: DRAFT, step 4 of 5 (Go into detail), part 2, 2026-12-29. Written by the main session. **All rules accepted by the owner on 2026-12-29**, including CA-1 to CA-3, the smaller choices and the stage limits. Changed the same day by the owner: missed mates while still winning, the length of the opening, and pawns under "Hanging piece". Checked by two other LLMs, not yet by a person; see the [test](category-accuracy-test.md).
+Status: DRAFT, step 4 of 5 (Go into detail), part 2, 2026-12-29. Written by the main session. **All rules accepted by the owner on 2026-12-29**, including CA-1 to CA-3, the smaller choices and the stage limits. Changed the same day by the owner: missed mates while still winning, the length of the opening, and "Lost a pawn" as its own category. Checked by two other LLMs, not yet by a person; see the [test](category-accuracy-test.md).
 
 Covers FR-5, FR-7, AC-4, AC-5, BR-10, BR-12, and RI-4, RI-5 and RI-9 from [architecture-round-3.md](architecture-round-3.md). Uses the engine level accepted in [analysis-speed-test.md](analysis-speed-test.md).
 
@@ -19,11 +19,12 @@ If the better line wins something, the player **missed** it. If the punishment w
 | --- | --- | --- |
 | Missed mate | The better line is a forced mate in 5 moves or fewer | "Mate in 2 was available, starting with Qxf7+." |
 | Missed tactic | The better line wins material within 3 of the player's moves. Named as a fork, pin, skewer, discovered attack or free piece where recognised | "Nc7 forks the king and the rook." |
-| Hanging piece | The opponent can simply take a piece **or a pawn** and come out ahead on that square. The app names what was left: "Hanging piece: rook", "Hanging piece: pawn" | "This left your knight on e4 to be taken." |
+| Hanging piece | The opponent can simply take a knight, bishop, rook or queen and come out ahead on that square. The app names it: "Hanging piece: rook" | "This left your knight on e4 to be taken." |
 | Allowed a tactic | The punishment wins material within 3 of the opponent's moves, or is mate in 5 or fewer, and it is not a simple hanging piece | "This lets Black fork your king and rook with Nc2." |
+| Lost a pawn | None of the above, and the opponent can simply take a pawn for nothing | "This left your pawn on e5 to be taken." |
 | Uncategorised, shown as "Other" | None of the above | "Better was Nf6. This cost 12 points of winning chance." |
 
-"Wins material" means at least 2 points, counting pawn 1, knight and bishop 3, rook 5, queen 9. Losing one pawn is therefore not a tactic. It counts as a hanging piece only if the pawn could simply be taken.
+"Wins material" means at least 2 points, counting pawn 1, knight and bishop 3, rook 5, queen 9. Losing one pawn is therefore not a tactic. If the pawn could simply be taken, it is "Lost a pawn".
 
 ## When it happened: the game stage
 
@@ -47,10 +48,12 @@ Until now a fork missed in an endgame counted only as a missed tactic, which mad
 
 ### How CA-2 decides
 
+Confirmed by the owner on 2026-12-29 over the fixed order in the earlier design (RI-5, ER-4).
+
 1. If the better line is a mate within the limit, it is "Missed mate".
 2. If the punishment is a mate within the limit, it is "Allowed a tactic".
 3. Otherwise compare the material: what was missed against what was allowed. The larger wins; if equal, "missed".
-4. If neither reaches 2 points, but a pawn could simply be taken, it is "Hanging piece: pawn".
+4. If neither reaches 2 points, but a pawn could simply be taken, it is "Lost a pawn".
 5. Otherwise it is uncategorised.
 
 ## Smaller choices
@@ -71,7 +74,8 @@ The player's own mistakes always come first.
 | Missed tactic | The matching one, such as `fork`. A missed free piece uses `hangingPiece` |
 | Hanging piece | `hangingPiece` is the nearest, but it trains taking the opponent's loose pieces, not protecting your own |
 | Allowed a tactic | `defensiveMove` may fit. **Not verified** |
-| Uncategorised | None |
+| Lost a pawn | The theme of the stage it happened in |
+| Uncategorised | The theme of the stage it happened in: `opening`, `middlegame` or `endgame` (owner, 2026-12-29) |
 
 For a stage, the player can practise `opening` or `endgame` puzzles. These are tactics from those stages, not theory.
 
@@ -91,7 +95,7 @@ For a stage, the player can practise `opening` or `endgame` puzzles. These are t
 
 - **Accuracy is not proven (AC-5).** Two other LLMs labelled the same 50 mistakes on 2026-12-29: one gave the app's answer for 38, the other for 31 after six clear errors were corrected. No person has checked them yet; the owner accepted this as an open risk. See the [category accuracy test](category-accuracy-test.md). A wrong category also gives a wrong sentence and a wrong theme puzzle.
 - **More engine time.** Finding chances may send more positions to the second pass than the 22% seen in the speed test.
-- **More false progress labels.** Five categories and three stages make eight figures instead of six. The chance that a single check shows at least one false change rises from about 47% to 57% (1 − 0.9⁸, assuming independence). RI-6 in part 7 reduces this.
+- **More false progress labels.** Six categories and three stages make nine figures instead of six. The chance that a single check shows at least one false change rises from about 47% to 61% (1 − 0.9⁹, assuming independence). RI-6 in part 7 reduces this.
 - **Lichess tagger code cannot be copied** without taking on its licence ([ADR-4](adrs/004-own-detectors-and-board.md)), so our rules start untested.
 
 ## How to test it
