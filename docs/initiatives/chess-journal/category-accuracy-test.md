@@ -21,7 +21,7 @@ Status: **APPROVED for a first round of 50 mistakes, labelled by the owner (2026
 
 ### Second opinion from two other LLMs
 
-Asked for by the owner on 2026-12-29. The same 50 positions, with the same labels and without the app's answers, are in [labelling-handout.md](labelling-handout.md).
+Asked for by the owner on 2026-12-29. The same 50 positions, with the same labels and without the app's answers, are in labelling-handout.md.
 
 - Its answers are compared with the owner's and the app's, and reported separately. They do not count towards the 80% (AC-5), which stays based on a person's labels.
 - Language models often misread chess boards, so its answers may be wrong in ways that a person's are not.
