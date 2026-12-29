@@ -31,5 +31,6 @@ function parse(pgn){const f=/\[FEN "([^"]+)"\]/.exec(pgn);const body=pgn.replace
  const toks=body.split(/\s+/).map(x=>x.replace(/^\d+\.+/,'')).filter(x=>x&&!/^(1-0|0-1|1\/2-1\/2|\*)$/.test(x));
  const pos=[load(f?f[1]:START)],moves=[];for(const t of toks){const s=pos[pos.length-1],m=san(s,t);if(!m)throw Error('Cannot read move '+t);moves.push({...m,san:t});pos.push(play(s,m))}return{pos,moves}}
 const board=s=>{let o='';for(let y=0;y<8;y++){let e=0;for(let x=0;x<8;x++){const p=s.b[y*8+x];if(!p)e++;else{if(e)o+=e;e=0;o+=p}}if(e)o+=e;if(y<7)o+='/'}return o+(s.w?' w':' b')};
-return{START,load,legal,play,san,parse,board,name,sq,isW,inCheck}})();
+const fen=s=>`${board(s)} ${s.c||'-'} ${s.ep>=0?name(s.ep):'-'} 0 1`;
+return{fen,START,load,legal,play,san,parse,board,name,sq,isW,inCheck}})();
 if(typeof module!=='undefined')module.exports=Chess;

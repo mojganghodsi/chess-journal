@@ -1,22 +1,10 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chess Journal: compare three designs</title>
-<link rel="stylesheet" href="shared/core.css"><style>
-body{max-width:1320px;padding:20px 16px 40px}h1{font-size:26px}.intro{max-width:65ch;margin:6px 0 16px}
-#sw{position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 0;margin-bottom:12px}#sw .chips{align-items:center}
-.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.d{display:flex;flex-direction:column;gap:10px;min-width:0}.d dl{margin:0;display:grid;gap:8px}.d dt{font-weight:600}.d dd{margin:0}
-.d>p{min-height:4.35em}.f{width:100%;max-width:390px;height:720px;border:1px solid var(--mute);border-radius:20px;overflow:hidden;background:var(--bg)}iframe{width:100%;height:100%;border:0;display:block}
-a.o{color:var(--acc);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:899px){.d>p{min-height:0}.g{grid-template-columns:1fr}.f,#sw{display:none}.d{border-top:1px solid var(--line);padding-top:16px}a.o{background:var(--acc);color:var(--accink);border-radius:10px;justify-content:center;min-height:52px}}
-</style></head><body>
-<h1>Compare three designs</h1><p class="intro">Same screens, same made-up sample data. Only layout, navigation and flow differ. Everything is clickable, and pieces can be dragged or tapped.</p>
-<div id="sw"><div class="chips" role="group" aria-label="Show this screen in all three"></div></div>
-<div class="g" id="g"></div>
-<script>
-const D=[['A','Tabs','design-a-tabs','Four tabs at the bottom: Home, Games, Practise, Progress. This is the design you already saw, improved.','Everything has a fixed place, so it is easy to find.','You land on a summary, so it takes one more tap to reach a puzzle. A weakness and its games are in different tabs.'],
-['B','One at a time','design-b-one-at-a-time','The app opens on the board with your newest mistake. One thing fills the screen, and one button at the bottom moves you on.','Fastest to start, and the main buttons are always under your thumb.','Games and progress are behind a menu. You see one topic at a time, so it is harder to compare them.'],
-['C','Topics','design-c-topics','The app opens on what to work on. Each topic holds its trend, your mistakes and its puzzles.','Clearest about what to improve, and a weakness leads straight to its positions and puzzles.','Less natural when you just want to look at today’s game. It depends most on the topics being labelled correctly, which is not tested yet.']];
-const S=[['home','First screen'],['import','Import'],['review','Game review'],['practice','Practice'],['progress','Progress']];
-const h=(t,p,...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};const fr=[];
-g.append(...D.map(([l,n,dir,i,s,w])=>{const f=h('iframe',{title:`Design ${l}: ${n}`,src:innerWidth>899?dir+'/index.html#home':'about:blank'});fr.push([f,dir]);return h('div',{className:'d'},h('h2',{},`${l}. ${n}`),h('p',{},i),h('div',{className:'f'},f),h('a',{className:'o',href:dir+'/index.html#home',textContent:`Open design ${l} on its own`}),h('dl',{},h('div',{},h('dt',{textContent:'Strength'}),h('dd',{textContent:s})),h('div',{},h('dt',{textContent:'Weakness'}),h('dd',{textContent:w}))))}));
-const c=document.querySelector('.chips');c.append(...S.map(([v,l])=>h('button',{type:'button',textContent:l,onclick:e=>{for(const b of c.children)b.setAttribute('aria-pressed',b===e.target);for(const[f,d]of fr)f.contentWindow.location.replace(new URL(d+"/index.html#"+v,location.href))}})));c.firstChild.setAttribute("aria-pressed","true");
-</script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chess Journal</title>
+<meta name="description" content="Import your chess games, see your mistakes, and practise them. A working prototype.">
+<meta name="theme-color" content="#1f6b4a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6b4a'/%3E%3Cpath d='M13 7h6v3h-1.500l1.500 9h2v3h2v3H9v-3h2v-3h2l1.500-9H13z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="app"><noscript>This prototype needs JavaScript.</noscript></div>
+<script src="chess.js"></script><script src="judge.js"></script><script src="store.js"></script><script src="ui.js"></script><script src="app.js"></script>
+</body></html>
