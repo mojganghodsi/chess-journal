@@ -1,10 +1,8 @@
 # Process journal: Chess Journal
 
-Covered up to: 2026-12-29 14:44
+Covered up to: 2026-12-29 23:05
 
-Added separately: one decision from 2026-12-29 21:17. The other rounds after 14:44 that day are not journalled yet, so the table, patterns and open threads below do not include them.
-
-Sources: the project's saved conversations (`f52738eb` main work, `061f61ef` process changes, `e2bcb0ed` journal, `95ccdcc0` badges and licences, held in a separate copy of the project), the commit history, and the files in this folder, `.claude/commands/`, `templates/` and [AGENTS.md](../../../AGENTS.md). Two more saved conversations (`b8af30f3`, `e24b0b9a`) are copies of the main one up to 28 December 10:05, so their rounds are counted once. Two later ones (`3e689382`, `58a256fe`) also repeat the main conversation. Times are local.
+Sources: the project's saved conversations (`f52738eb` main work, `061f61ef` process changes, `e2bcb0ed` journal, `95ccdcc0` badges and licences, held in a separate copy of the project), the commit history, and the files in this folder, `.claude/commands/`, `templates/` and [AGENTS.md](../../../AGENTS.md). Two more saved conversations (`b8af30f3`, `e24b0b9a`) are copies of the main one up to 28 December 10:05, so their rounds are counted once. Two later ones (`3e689382`, `58a256fe`) also repeat the main conversation. Added for the evening of 29 December: `cbcf9f78` (architecture), `3500a3ee` (a fork of it, for publishing), `d601b2ff` (README summary) and `8f11ca6e` (decision making). Times are local.
 
 This records how you worked. It approves nothing. Obvious typos in quotes are fixed.
 
@@ -12,15 +10,15 @@ This records how you worked. It approves nothing. Obvious typos in quotes are fi
 
 | Phase | Commands typed | Rounds | Where it stands |
 | --- | --- | --- | --- |
-| Discovery | `/product` once, `/discover` once | 2, both from commands | Recorded as direction confirmed; who the first version is for is still an assumption |
-| Refinement | `/refine` once | 14: 1 from the command, 13 from plain replies | Reopened 29 December for multiple users. Revision 8 approved; revision 9 (login by email link, users invite users) is a draft. Open |
-| Prototype | `/prototype` twice | 7: 2 from commands, 5 from plain replies | Closed on 28 December with design A chosen. No working version of A |
-| Architecture | `/architect-phase` three times | 18: 3 from commands, 15 from plain replies | Approved 28 December. Reopened 29 December for the tech stack, then paused until the multi-user requirements are settled |
-| Specification | `/spec` never typed; started by "move on" | 7, all plain replies | Draft at round 6, paused, not approved |
-| Publishing the repo | none | 12, all plain messages | On GitHub, public, with a live demo and an MIT licence |
-| About the process itself | none | 21, all plain messages | Architecture rebuilt as five steps on 29 December, not used yet. You are still improving the setup |
+| Discovery | `/product` once, `/discover` once | 2, both from commands | Recorded as direction confirmed |
+| Refinement | `/refine` once | 14: 1 from the command, 13 from plain replies | Reopened 29 December for multiple users. Later requirement changes were made during architecture; the document is at revision 15. The limits for links and invitations are still a draft |
+| Prototype | `/prototype` twice | 13: 2 from commands, 11 from plain replies | Reopened 29 December. Design A now works with real games and is online. It waits for your feedback |
+| Architecture | `/architect-phase` four times | 78: 4 from commands, 74 from plain replies | Restarted 29 December for multiple users. Steps 1 to 3 done; step 4 has 4 of 8 parts accepted. Paused by you |
+| Specification | `/spec` never typed; started by "move on" | 7, all plain replies | An older draft for one player, paused, not approved |
+| Publishing the repo | none | 21, all plain messages | `main` on GitHub has everything up to architecture part 3 |
+| About the process itself | none | 25, all plain messages | You don't like how decisions are made. Four new rules are proposed, not agreed |
 
-**Counting:** 81 rounds, from eight typed commands and 73 plain messages. Each round is counted once, under the phase of the main work that came back. [initiative.md](initiative.md) numbers the prototype rounds 1 to 5, because it counts the first day's work as two rounds where this journal counts three, and does not number the closing message.
+**Counting:** 160 rounds, from nine typed commands and 151 plain messages. Messages that got one shared reply count as one round. Each round is counted once, under the phase of the main work that came back. [initiative.md](initiative.md) numbers its rounds differently.
 
 ## Journal
 
@@ -322,6 +320,61 @@ This records how you worked. It approves nothing. Obvious typos in quotes are fi
 - **You:** "update journal with recent adjustments, I'm improving the setup and product design phase".
 - **Came back:** this update. The setup change since the last one is the architecture phase. The discover, refine and prototype commands have not changed since 28 December.
 
+**14:55, Architecture, typed `/architect-phase`**
+- **You:** start again from step 1 with multiple users, treat the current architecture as one proposal, and keep the tools already decided.
+- **Came back:** step 1, a list of main processes and bottlenecks, and what breaks in the old design with several users.
+- **Changed:** first use of the five-step phase you had described at 12:21.
+
+**15:05 to 15:11, Architecture, three plain replies**
+- **You:** asked why one person deleting their journal would delete everyone's backups. Then explained that the server is for many users, one per app, and the prototype only showed one user's flow. Then "100 users", "but not at day one".
+- **Came back:** the old design was made for one player. The requirement was corrected, and the engine time worked out for 10 to 100 users.
+
+**15:17, Architecture, plain reply**
+- **You:** "yes, let's move on".
+- **Came back:** three complete proposals. Two were written by separate architect agents.
+- **Changed:** step 1 accepted.
+
+**15:29 to 16:10, Architecture, five plain replies**
+- **You:** asked for a weekly backup clean-up. Asked how proposal C works, and why the data can't live in one central database with a copy on the phone. Had C changed to that, and checked again before deciding.
+- **Came back:** removed data leaves backups within 7 days, and a rewritten C.
+- **Changed:** your question became the base of all three proposals.
+
+**16:10 to 16:15, Architecture, three plain replies**
+- **You:** "decide that, then let's move on to 3". Asked for A, B and C explained with three diagrams. Then "Choose C".
+- **Came back:** a comparison that recommended B, then the diagrams.
+- **Changed:** you chose C against the recommendation. No reason is recorded.
+
+**16:18 and 16:19, Architecture, three plain replies**
+- **You:** asked whether the full copy on the phone could come later, and what the point of it is. Then "I changed my mind, let's have it now".
+- **Came back:** advice to add it later, and an explanation: it is for use without internet.
+- **Changed:** the full copy is in the first version.
+
+**16:24 to 16:49, Architecture, three plain replies**
+- **You:** answered the five syncing choices by number and added a limit of two devices per user. Pointed out that two online devices have "the same issue again". Then "Accept, go to analysis".
+- **Came back:** the version written last wins, in both cases.
+- **Changed:** part 1, [syncing](sync-design.md), accepted.
+
+**16:45 and 16:48, Publishing the repo, two plain messages in the process session**
+- **You:** asked where the prototype on GitHub Pages went, then "Add and push it".
+- **Came back:** the site's main address had no page. A small home page was added and pushed.
+
+**16:52 to 17:07, Prototype, four plain messages in the process session**
+- **You:** asked what one file is for, then: "my prototype is not actually a prototype, it's just a design mockup". Asked how two similarly named folders differ. Then "yes", and remove the old prototypes.
+- **Came back:** agreement that design A ran on sample data only. At 17:33 a version working with real games was online.
+- **Changed:** the prototype phase was reopened for the step skipped on 28 December. The old mockups were removed; they remain in the Git history.
+
+**17:08 to 17:57, Architecture, four plain replies**
+- **You:** approved the speed test plan, gave a username and its platform, and after a lost connection said to continue.
+- **Came back:** the test on 20 of your games, with medium recommended.
+
+**17:57 and 21:13, Prototype, two plain messages in the process session**
+- **You:** asked whether the internet connection was lost, and later where the prototype's code is.
+- **Came back:** the connection worked again and nothing was lost; then a list of the files.
+
+**17:58, Architecture, plain message in the process session**
+- **You:** asked whether the analysis time was measured to find a bottleneck, and to document the finding.
+- **Came back:** it was not measured for that, but it shows one: many games arriving at once.
+
 **21:17, Architecture, plain reply: engine level chosen**
 - **Before:** the speed test compared three levels of how hard Stockfish thinks about each move: light, medium and thorough. The agent recommended medium. At 21:15 you asked what medium means, and it was explained.
 - **You:** "Accept medium".
@@ -333,6 +386,91 @@ This records how you worked. It approves nothing. Obvious typos in quotes are fi
   - *Why not thorough:* it took about 3 minutes and found no more of the sampled mistakes.
 - **Known limits:** the sample was small, and the real server has not been timed.
 - **Changed:** recorded in [the speed test](analysis-speed-test.md), [ADR-3](adrs/003-analysis-method.md) and [initiative.md](initiative.md). Draft [mistake categories](mistake-categories.md) followed; you have not approved them.
+
+**21:19, About the process, plain message**
+- **You:** "journal this decision and why it was made, with date and time".
+- **Came back:** the 21:17 entry above.
+
+**21:22 to 21:24, Architecture, three plain replies**
+- **You:** "opening and endgame are mistake category?" Then asked to say it "happened at opening or endgame" instead. Then "Accept all".
+- **Came back:** every mistake now says what went wrong and, separately, when.
+- **Changed:** the category rules accepted. You had already corrected this at 17:37 on 28 December in another session, so you had to say it twice.
+
+**21:27 to 21:40, Architecture, two plain replies and one message sent while the agent worked**
+- **You:** asked what would be tested, then "Start with 50". While it ran, you settled five differences between your two sessions: invitations, missed checkmates, unlinking, the length of the opening, and the engine level.
+- **Came back:** a page with 50 of your mistakes to label.
+
+**21:42 to 21:46, Architecture, four plain replies**
+- **You:** quoted a note about "combining" and asked what it was, then what you should decide. Asked why losing a pawn should be a category "but a rook not". Then "ok add it".
+- **Came back:** an explanation that two folders held different versions. The agent counted pawns under "Hanging piece".
+- **Changed:** see the correction at 22:13.
+
+**21:47, Architecture, plain reply**
+- **You:** "Use emailed links".
+- **Changed:** sign-in by email link, as you had already said at 12:31 in another session.
+
+**21:48 to 21:54, Architecture, six plain replies**
+- **You:** asked what labelling means, then asked for a handout so another LLM could do it. Pasted two lists of answers. Asked to document that LLMs checked it, and to keep labelling as an open risk.
+- **Came back:** 38 of 50 answers from the second LLM matched the app, and 31 of 50 from the first after six clear errors were corrected. The [test document](category-accuracy-test.md) says that this does not replace a person.
+- **Changed:** no person has labelled the mistakes.
+
+**22:05, Architecture, plain reply**
+- **You:** "Accept option D", about what happens when the engine changes.
+- **Changed:** part 2, analysis, finished.
+
+**22:09, Architecture, two plain replies**
+- **You:** asked what the combining plan is, then "Save and combine".
+- **Came back:** both versions combined on a branch, using your newest decision where they differed.
+
+**22:12 to 22:16, Architecture, four plain replies**
+- **You:** quoted two lines back. "No need for export" when unlinking, and "pawn loss should have its own category as recently agreed on". Confirmed about 100 users. Then asked "what else has conflict", agreed to all three answers, and said "bring it in".
+- **Came back:** both fixes. The agent said it had misread "ok add it". It then listed three conflicts it had not mentioned before.
+- **Changed:** one version of the project again, in your main folder.
+
+**22:22, Architecture, plain reply**
+- **You:** "Start part 3".
+- **Came back:** a design for the waiting line, with simulated waiting times and four choices.
+
+**22:31 to 22:41, Architecture, three plain replies**
+- **You:** were puzzled that an import might take 9 hours. Asked what you should decide now, and "what if we scale up the engines to 4". Then "Accept all".
+- **Came back:** importing takes seconds; the 9 hours was analysis for five new users at once. While checking 4 engines, the agent found a mistake in its simulation and corrected the figures.
+- **Changed:** part 3, the [waiting line](queue-design.md), accepted: 2 engines at first, 4 later.
+
+**22:42 to 22:48, Publishing the repo, five plain messages, four of them in a fork of the session**
+- **You:** "commit and push", then asked to push everything to `main` and remove the branch. You objected to a commit called "Save uncommitted work from the main folder", and said that commits should be one line saying what they contain. Then "Force push main".
+- **Came back:** `main` updated, with six new one-line messages and the same files.
+- **Changed:** one-line commit messages are now a saved rule.
+
+**22:43, Architecture, plain reply**
+- **You:** "yes" to starting part 4.
+- **Came back:** a design for the data, with four safeguards that keep users apart, and five choices.
+
+**22:52 and 22:53, Publishing the repo, two plain messages in a new session**
+- **You:** asked for a readable summary of the README, then "commit this".
+- **Came back:** a new file, `SUMMARY.md`, on its own branch. It is not pushed.
+
+**22:54, About the process, plain message in that session**
+- **You:** asked what is in this folder "really", and whether all the files are needed.
+- **Came back:** of 42 files, only `combining-plan.md` is clearly safe to delete.
+
+**22:58 to 23:03, Architecture, three plain replies**
+- **You:** "I don't agree with 3 and I don't understand 4", about the safeguards. Then "Yes, send both", and "Accept all".
+- **Came back:** both explained with an example. The app now sends the user's ID as well as the session, and the server refuses if they do not match.
+- **Changed:** part 4, the [data design](data-design.md), accepted.
+
+**23:00, About the process, plain message in a new session**
+- **You:** "I don't like the decision-making approach". Asked which one, you said "random".
+- **Came back:** four proposed rules: rank your priorities once, see a list of decisions before each part, one format for big decisions, and only the big ones come to you.
+- **Changed:** nothing yet. You have not answered.
+
+**23:04 and 23:05, Architecture, three plain replies**
+- **You:** asked how many parts there are, and whether they are architecture parts. Then: document what is done and what remains, "let's keep it as it is".
+- **Came back:** a [one-page status](architecture-status.md).
+- **Changed:** architecture is paused after part 4 of 8.
+
+**23:05, About the process, plain message**
+- **You:** "update the journal".
+- **Came back:** this update.
 
 ## How you work
 
@@ -348,10 +486,14 @@ These are interpretations of the rounds above.
 - **When asked one clear question, you decide in a few words.** "Nothing else, apply it" (12:14), "Build the three" (12:49) and "A is better" (13:56), all 28 December.
 - **You ask until it is clear, then decide.** 16:10 to 16:51 and 17:05 on 28 December were questions; the decisions followed at 17:37 to 17:40. You did the same on 29 December at 09:51 and 09:53.
 - **You catch things the agent got wrong or left vague.** Phases listed as mistake types and the unclear "difficult good move" (17:37 and 17:38, 28 December), a section you didn't need (09:51, 29 December).
-- **You sometimes choose against the recommendation.** Design A instead of a mix of B and C (13:56, 28 December); users inviting users instead of an allowed list (13:21), and no short code (13:58), both 29 December.
+- **You sometimes choose against the recommendation.** Design A instead of a mix of B and C (13:56, 28 December). On 29 December: users inviting users instead of an allowed list (13:21), no short code (13:58), and the whole journal on the phone (16:15 and 16:19).
 - **You follow it when you don't know the area.** You said you don't know Node.js or Bun well, then accepted the suggestion (11:32 and 11:33, 29 December).
 - **You think from how real people work.** A team of engineers was your model for architecture (12:21), and you walked through the login as a user would (14:15 and 14:20), both 29 December.
 - **Big requirements appear while you discuss technology.** The mobile app (11:08) and multiple users (11:34) both came up in the tech stack round on 29 December, after the requirements were approved.
+- **You quote the exact line you mean.** 15:05, 21:22, 22:12, 22:13, 22:31 and 22:58 on 29 December each start from a quoted sentence, and most of them led to a correction.
+- **Questions that sound like doubts are often right.** Why a user's data can't be in one central database (16:04), whether opening is a mistake category (21:22), and whether the prototype is a prototype (17:03), all 29 December, each changed the design or the plan.
+- **You accept in one go once your questions are answered.** "Accept all" at 21:24, 22:41 and 23:03 on 29 December. The smaller choices in those lists were not discussed one by one.
+- **Early signal: you can stop.** At 23:05 on 29 December you paused in the middle of a step instead of accepting the next part.
 
 ## Friction and ideas
 
@@ -366,39 +508,45 @@ These are interpretations of the rounds above.
    - [discovery.md](discovery.md) and [initiative.md](initiative.md) still call the target user an assumption, although you have now said who the users are.
 3. **Questions get lost between rounds. Better, not solved.** The Stockfish download, test games, hosting and all ten architecture suggestions were answered on 28 and 29 December. Who it is for was settled on 29 December at 11:34 and 11:36: several users, by invitation.
 4. **The transcript reader missed messages sent while the agent was working. Fixed 2026-12-22.**
-5. **Only one design was shown. Fixed 2026-12-28 at 12:14, at your request.** You used the new process the same day and compared three designs. Its last step, Deepen, was skipped when you moved on, so it has not been tried.
-6. **Some status lines are out of date. Still open.** [prototype-evaluation.md](prototype-evaluation.md) still opens by saying the prototypes await your feedback and Part B was not run. [initiative.md](initiative.md) also says Part B was not run, although the speed half is done.
+5. **Only one design was shown. Fixed 2026-12-28 at 12:14, at your request.** You used the new process the same day and compared three designs. Its last step, Deepen, was skipped when you moved on. You noticed what was missing at 17:03 on 29 December, and it was done the same day.
+6. **Some status lines are out of date. Still open.** [prototype-evaluation.md](prototype-evaluation.md) still opens by saying the prototypes await your feedback and Part B was not run. [initiative.md](initiative.md) said the same; corrected 2026-12-29.
 7. **The transcript reader repeated copied conversations. Fixed 2026-12-28, after this update.** It listed the 10:00 architecture round three times, and showed an automatic conversation summary (11:34, 28 December) as if you had typed it. Neither is counted as a round here.
 
 8. **You don't like the setup. Partly explained, being worked on.** You said so on 28 December at 14:47 and on 29 December at 11:05. For architecture you then said what was missing: more than a tech stack, in detail and well-rounded (11:40). You have not said whether anything else bothers you. At 14:44 you described yourself as improving it.
 9. **The tech stack was never put to you. Fixed 2026-12-29.** The architecture had been approved without a choice of web framework, database library or test tools. You used the new stack step at 11:08; at 12:26 it became part of the five-step phase.
 10. **The documents are hard to read without help. Still open.** You had to ask what the codes mean, which files to read, and what to decide (16:42 to 17:05, 28 December). The plain question table at 17:05 is what got you to decisions.
 11. **The transcript reader missed work done in separate copies of the project. Fixed 2026-12-29.** It had left out the badge and licence session.
-12. **The architecture phase was too thin. Rewritten 2026-12-29 at 12:26, from your description, not used yet.** It was a single drafting step. The first test will be Chess Journal itself.
-13. **Product and setup change at the same time. Still open.** On 29 December the main session was settling requirements while the process session rewrote the next phase. By 12:30 you had to ask what the process was now and what to do.
-14. **The audience was settled late. Still open.** The question was first asked on 22 December. The answer on 29 December reopened refinement and paused architecture and the specification.
+12. **The architecture phase was too thin. Rewritten 2026-12-29 at 12:26, from your description, and in use since 14:55.** It was a single drafting step. In its first use you chose between three proposals and accepted four detailed parts in one day. Its last step, Prove it, has not been tried.
+13. **Product and setup change at the same time. Still open.** It happened again at 23:00 on 29 December, when new decision rules were proposed while architecture was under way. On 29 December the main session was settling requirements while the process session rewrote the next phase. By 12:30 you had to ask what the process was now and what to do.
+14. **The audience was settled late. Settled 2026-12-29:** about 100 invited users in time, not on the first day. The question was first asked on 22 December. The answer on 29 December reopened refinement and paused architecture and the specification.
+15. **Decision making feels random to you. Rules proposed, not agreed.** You said so at 23:00 on 29 December. Big and small choices arrive in one batch, reasons are often not recorded, and the basis for a recommendation changes.
+16. **Two sessions made different versions of the project. Fixed 2026-12-29 at 22:16.** You answered some questions twice, such as sign-in links and game phases. Three conflicts were only listed after you asked at 22:14.
+17. **Short answers get misread.** "ok add it" (21:46) was taken as the opposite of what you meant, and you corrected it at 22:13. An unclear line about safeguards also needed a second explanation (22:58).
+18. **Commit messages said nothing useful. Fixed 2026-12-29 at 22:48.** They are now one line about the content.
+19. **Figures without context confuse.** The "9 hours" at 22:31 was a heavy example that read like the normal case.
 
 ## Open threads
 
 **Your next steps**
-- Finish refinement: approve revision 9 or change it. Moving on also approves the suggested limits (10 accounts; 10 minutes for a login link, 7 days for an invitation, 30 days logged in).
-- Then run architecture again, from step 1 of the new five steps, with multiple users included.
-- Then finish the specification, a round 6 draft written for one player.
+- Try the working prototype with your own games and say what you think.
+- Say whether you want the four decision rules, before part 5 starts.
+- Then architecture parts 5 to 8, and step 5, Prove it. See the [status page](architecture-status.md).
+- Then update the specification, which still describes one player.
 
 **Waiting for your answer**
-- The rest of the tech stack: Better Auth, React with Vite, Drizzle, Vitest and Playwright, and the smaller tools.
-- Labels for the 100 mistakes. One answer is saved, marked "unsure".
-- Where does Coolify run, and how big is that server? More users make this matter more.
-- Should the prototype rule go back to one design? The files still say three.
-- Is there anything else about the setup you don't like, besides architecture?
+- Where does Coolify run, and how big is that server?
+- How long links, invitations and sign-ins last, and other limits (part 5).
+- Who will label mistakes by hand? So far only two LLMs have checked the categories.
+- Is there anything else about the setup you don't like?
 
 **Not done**
-- An email service, which login now depends on, and the iPhone login step.
+- An email service and the iPhone sign-in step (part 5).
 - A check of the Lichess and Chess.com terms, before you invite anyone.
-- The accuracy half of the test, the speed test on your server, a test on a real phone, and a working version of design A.
+- The speed test on your server, a test on a real phone, and trying to break in as a second user.
+- `SUMMARY.md` is on a branch of its own and not in `main`.
 
 **Closed since the last update**
-- Who the app is for: several users, by invitation.
-- Node.js with Hono, and an installable web app first.
-- How people join and log in: users invite others, login by email link, no admin, no password.
-- What was wrong with the architecture phase: rewritten the way you described.
+- The tech stack: React with Vite, Drizzle, Vitest and Playwright. Better Auth is still open.
+- Architecture parts 1 to 4, and the engine level.
+- A working version of design A, online.
+- One version of the project instead of two.
