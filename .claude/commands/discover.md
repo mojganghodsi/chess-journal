@@ -4,7 +4,7 @@
 Initial idea, existing product context and user evidence.
 
 ## Routing
-interview-me; idea-refine
+interview-me
 
 ## Execution
 Main session interviews user, confirms problem framing, identifies evidence gaps. Explore alternative problem interpretations as needed. Do not delegate the conversation itself.

@@ -4,7 +4,7 @@
 Approved requirements, and the screens, flow or technical question to explore.
 
 ## Routing
-prototyping; exhaust-the-design-space; experience-first; arena (only when independent parallel candidates are worth it)
+experience-first
 
 ## Entry check
 initiative.md must quote the user's instruction to move on from refinement, or the user must have typed /prototype (record that as the instruction). Otherwise return to refine.

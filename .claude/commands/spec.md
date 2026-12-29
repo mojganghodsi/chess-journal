@@ -4,7 +4,7 @@
 Approved requirements, design decision and technical design.
 
 ## Routing
-spec-driven-development; doubt-driven-development; documentation-and-adrs
+doubt-driven-development; documentation-and-adrs
 
 ## Entry check
 The tech stack table in architecture.md must show every choice as decided or deferred by the user. If any is only proposed or missing, ask the user about it before drafting. Do not choose silently. It must also show every main process walked through the final design, and every bottleneck measured or listed as an open risk. If not, tell the user what is missing and let them decide whether to return to architecture or carry it forward.

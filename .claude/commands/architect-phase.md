@@ -4,7 +4,7 @@
 Approved requirements and selected design or skip rationale.
 
 ## Routing
-architect; model-the-domain; api-and-interface-design; documentation-and-adrs; arena (conditional); doubt-driven-development (conditional)
+architect; model-the-domain; api-and-interface-design; documentation-and-adrs; doubt-driven-development (conditional)
 
 ## Execution
 Work the way an engineering team would: propose whole solutions, test them against what the product must do, then go into detail. Five steps, each of which can take several rounds. Stop for the user after every round, and start the next step only when the user agrees to it.

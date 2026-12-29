@@ -4,7 +4,7 @@
 Confirmed discovery.md.
 
 ## Routing
-idea-refine; experience-first; doubt-driven-development
+experience-first; doubt-driven-development
 
 ## Execution
 Main session establishes functional and non-functional requirements, business rules, user scenarios, acceptance criteria, assumptions and non-goals. Delegate to product strategist for consequential trade-offs; request temporary independent critique if warranted. Reconcile evidence and present the draft scope for feedback.

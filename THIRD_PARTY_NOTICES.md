@@ -5,7 +5,7 @@ This repository is released under the MIT License (see [LICENSE](LICENSE)). It a
 ## agent-skills
 
 - Source: https://github.com/addyosmani/agent-skills
-- Copied: `.claude/skills/performance-optimization/`
+- Copied: `.claude/skills/later/performance-optimization/`
 - Adapted: the skills listed under this project in SOURCES.md
 
 ```text
