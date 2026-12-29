@@ -1,6 +1,6 @@
 # ADR-6: One account with a password and server sessions
 
-- Status: proposed
+- Status: accepted 2026-12-28
 - Date: 2026-12-28
 - Related requirements: FR-14, AC-14, AC-20
 

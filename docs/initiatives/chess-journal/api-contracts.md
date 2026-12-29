@@ -1,6 +1,6 @@
 # API/interface contracts
 
-Status: DRAFT, round 3, 2026-12-28. See [architecture.md](architecture.md).
+Status: APPROVED with the architecture by the owner on 2026-12-28. Additions made during specification (`outcome`, `clock`, `window`, `result`, `timeZone`, `not_enough_chances`) are DRAFT until the specification is approved. See [architecture.md](architecture.md).
 
 ## Consumers and general rules
 
@@ -11,26 +11,26 @@ The only consumer is our own phone app. JSON over HTTPS. Every route needs a ses
 | Route | Purpose | Requirements |
 | --- | --- | --- |
 | `POST /api/session`, `DELETE /api/session` | Sign in, sign out | FR-14 |
-| `GET /api/accounts` | Linked usernames and last check | FR-1 |
+| `GET /api/accounts` | Linked usernames, last check and number of games | FR-1 |
 | `POST /api/import-previews` | Look up a username and start counting its games. Saves nothing to the journal | FR-18 |
 | `GET /api/import-previews/{id}` | Player found, count so far, whether counting is finished | FR-18 |
 | `POST /api/import-previews/{id}/confirm` | Link the user and import the counted games. Refused if another username is linked on that platform | FR-1, FR-2, FR-18 |
 | `DELETE /api/import-previews/{id}` | "No, change username" | FR-18 |
-| `DELETE /api/accounts/{platform}?games=keep\|remove` | Unlink; the choice is required | FR-15 |
+| `DELETE /api/accounts/{platform}` | Unlink and remove everything from that user; needs `{"confirm":"UNLINK"}`. `GET /api/accounts` gives the game count for the warning | FR-15 |
 | `POST /api/imports` | Check for new games now | FR-2 |
 | `GET /api/status` | Import count, analysis progress, last check | FR-2, NFR-3 |
-| `GET /api/home` | Mistakes left to retry, newest games, top two things to work on | FR-4, FR-6, BR-9 |
-| `GET /api/games` | Game list, with filters, including `category`, `period` and `timeClass` | FR-4, AC-6 |
-| `GET /api/games/{id}` | Moves, judgements for both sides, notes, found good moves | FR-4, FR-5 |
+| `GET /api/home` | Mistakes left to retry, newest games | FR-4, BR-9 |
+| `GET /api/games` | Game list, with filters, including `category`, `theme`, `phase`, `period`, `window` (`now` or `before`), `timeClass`, `outcome` (`found`, `missed` or `mistake`) and `clock` (`time_trouble` or `too_fast`) | FR-4, AC-6 |
+| `GET /api/games/{id}` | Moves, judgements for both sides (own mistakes with `category`, `theme`, `phase` and clock labels), notes, chances found and missed with their move numbers, difficult good moves | FR-4, FR-5 |
 | `POST /api/games/{id}/retry` | Retry a failed analysis | NFR-2 |
 | `PUT`, `DELETE /api/games/{id}/moves/{n}/reflection` | Save or remove a reason or note | FR-9 |
-| `GET /api/practice/next?category=&exclude=` | Next puzzle. With `category`, own mistakes in it come first, then its theme | FR-10, FR-11, BR-9 |
+| `GET /api/practice/next?category=&phase=&exclude=` | Next puzzle. With `category` or `phase`, own mistakes in it come first, then its theme | FR-10, FR-11, BR-9 |
 | `GET /api/puzzles/{id}` | One chosen puzzle, such as "Practise this position" | FR-10 |
 | `POST /api/attempts` | Record a result | FR-12 |
-| `GET /api/progress?period=&timeClass=` | Trends, weaknesses, strengths, mistake counts per category | FR-6, FR-7 |
+| `GET /api/progress?period=&timeClass=` | Trends, weaknesses, strengths, mistake counts per category, theme and phase | FR-6, FR-7 |
 | `GET /api/clock-insights?period=` | Clock counts and exclusions | FR-8 |
 | `GET /api/rules` | Current definitions | BR-11 |
-| `GET`, `PUT /api/settings` | `difficulty`: `default`, `easier` or `harder`. The server fixes the puzzle rating when it is set | FR-16 |
+| `GET`, `PUT /api/settings` | `difficulty`: `default`, `easier` or `harder`. The server fixes the puzzle rating when it is set. `timeZone`: taken from the phone (ER-9) | FR-16 |
 | `GET /api/export` | ZIP with `games.pgn` and `journal.json` | FR-15 |
 | `DELETE /api/journal` | Delete all data; needs `{"confirm":"DELETE"}` | FR-15 |
 
@@ -69,8 +69,10 @@ Next puzzle:
 Attempt (`id` is made on the phone, so a resend is safe):
 
 ```json
-{ "id": "0192…", "puzzleId": "own:lichess:abc123:31", "firstMove": "d5b4", "firstTry": true, "at": "2026-12-28T09:00:00Z" }
+{ "id": "0192…", "puzzleId": "own:lichess:abc123:31", "firstMove": "d5b4", "result": "solved", "at": "2026-12-28T09:00:00Z" }
 ```
+
+`result` is `solved`, `failed` or `gave_up` (ER-8). Moves include a promotion piece, such as `e7e8q`.
 
 Returns `{ "streak": 1, "nextReview": "2026-12-31", "countedForSchedule": true }`.
 
@@ -82,15 +84,29 @@ Progress item:
   "before": { "games": 31, "found": 17, "chances": 38 } }
 ```
 
-Opening, endgame, hanging piece and uncategorised use mistakes instead of chances:
+`category` is one of `missed_mate`, `hanging_piece`, `missed_tactic`, `allowed_tactic`, `lost_pawn`, `uncategorised`. All except `missed_mate` and `missed_tactic` use mistakes instead of chances:
 
 ```json
-{ "category": "endgame", "label": "not_enough_games", "measure": "mistakes_per_100_moves",
-  "now": { "games": 12, "mistakes": 5, "moves": 160 },
+{ "category": "hanging_piece", "label": "not_enough_games", "measure": "mistakes_per_100_moves",
+  "now": { "games": 12, "mistakes": 5, "moves": 410 },
+  "before": { "games": 9, "mistakes": 4, "moves": 305 } }
+```
+
+`label` is one of `improving`, `worsening`, `no_clear_change`, `not_enough_games`, `not_enough_chances`. Each item also carries `checkedAt`, the end time of the last game in the check (ER-5).
+
+Phase item. It has no trend label, and `moves` counts only moves in that phase:
+
+```json
+{ "phase": "endgame", "now": { "games": 12, "mistakes": 5, "moves": 160 },
   "before": { "games": 9, "mistakes": 4, "moves": 118 } }
 ```
 
-`label` is one of `improving`, `worsening`, `no_clear_change`, `not_enough_games`.
+Weakness item. `phases` holds counts only, never a trend label; `theme` may be null:
+
+```json
+{ "category": "missed_tactic", "theme": "fork", "mistakes": 9, "lostPointsPerGame": 4.1,
+  "phases": { "opening": 1, "middlegame": 7, "endgame": 1 } }
+```
 
 ## Error semantics
 
@@ -123,7 +139,9 @@ Opening, endgame, hanging piece and uncategorised use mistakes instead of chance
 - Progress is identical before and after adding attempts.
 - After deletion, every read is empty, including when analysis or a backup was running.
 - After choosing `harder`, a new player rating leaves the puzzle rating unchanged; choosing `default` follows it again.
-- Every category in progress returns the games behind its numbers.
+- `opening`, `middlegame` and `endgame` are refused as a `category`.
+- Every category and phase in progress returns the games behind its numbers, for both periods. Strengths use `outcome=found`.
+- Phase counts of a weakness add up to its number of mistakes.
 - "Another puzzle" never returns an excluded ID.
 - A cancelled or expired preview leaves the journal unchanged; confirming twice imports once.
 - Switching from username A to B never saves A's late results under B.

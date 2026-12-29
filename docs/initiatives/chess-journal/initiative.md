@@ -2,12 +2,12 @@
 
 - Owner: project owner (requester)
 - Goal: turn a player's Chess.com and Lichess games into a lasting record of strengths, weaknesses and progress, with matching puzzles
-- Current phase: Architecture, round 3, open
+- Current phase: Prototype, reopened 2026-12-29 for step 4 (Deepen), round 6, awaiting owner feedback. Refinement for multiple users also stays open at round 5, paused
 - Discovery: direction confirmed by owner; target user carried forward as an assumption
-- Refinement: approved 2026-12-22, including revision 2; revision 3 added 2026-12-28 at the owner's request, without reopening the phase
-- Prototype: closed 2026-12-28 by the owner in round 5 with design A chosen; step 4 (Deepen) skipped by the owner. Rounds 1 and 2 built and tested one design (Parts A and C); three designs were compared in round 4. Part B (categories, speed) not run
-- Architecture: resumed 2026-12-28, round 3, draft awaiting owner feedback; RI-1 to RI-10 unanswered
-- Specification: not started
+- Refinement: approved 2026-12-22, including revision 2; revisions 3 to 7 added 2026-12-28 and 2026-12-29 at the owner's request, without reopening the phase. Reopened 2026-12-29 for multiple users (revision 8 approved the same day; revision 9 draft)
+- Prototype: reopened (round 6, Deepen). Design A now works with real games. Previously closed 2026-12-28 in round 5 with design A chosen and Deepen skipped. Rounds 1 and 2 built and tested one design (Parts A and C); three designs were compared in round 4. Part B (categories, speed) not run
+- Architecture: approved 2026-12-28 after round 7; RI-1 to RI-10 all agreed. Reopened 2026-12-29 for the tech stack, paused at round 10; the rest stays approved
+- Specification: started 2026-12-28, paused at round 6; independent review done
 
 ## Artifacts
 
@@ -15,9 +15,9 @@
 - [requirements.md](requirements.md) (approved)
 - [prototype-evaluation.md](prototype-evaluation.md) (Part A and C results, Part B plan)
 - [design-decision.md](design-decision.md) (design A chosen)
-- [architecture.md](architecture.md), [api-contracts.md](api-contracts.md), [adrs/](adrs/) (drafts)
-- [prototypes/index.html](prototypes/index.html) (three designs, disposable)
-- [prototype/index.html](prototype/index.html) (rounds 1 and 2, disposable)
+- [architecture.md](architecture.md), [api-contracts.md](api-contracts.md), [adrs/](adrs/) (approved)
+- [specification.md](specification.md) (draft)
+- [prototypes/index.html](prototypes/index.html) (design A working with real games, disposable; [online](https://mojganghodsi.github.io/chess-journal/))
 
 ## Approvals (decision, approver, date or reference)
 
@@ -34,6 +34,28 @@
 - 2026-12-28, owner, in chat: chose design A (Tabs) over B and C: "A is better". No reason given.
 - 2026-12-28, owner, in chat: asked for a full prototype build with backend and frontend, then withdrew it before anything was built: "you dont need to, lets close it here". Recorded as stopping work, not as approval to resume architecture.
 - 2026-12-28, owner, in chat: moved on to architecture by typing "/architect-phase" (no other words), after choosing design A.
+- 2026-12-28, owner, in chat: gave definitions of opening, middlegame and endgame (as an image), and "Weakness, at this stage is by lables and thema , later an ai coach/actor will interpret game analyses". Recorded as BR-13 and BR-14. Not an instruction to move on.
+- 2026-12-28, owner, in chat: corrected RI-5: "opening, endgame are not mistake time, they are game pohases mistakes can happen in". Removed as categories. The other suggestions were not answered.
+- 2026-12-28, owner, in chat: questioned RI-7 ("thats a non fucntional description?"). Rewritten as four exact checks; not yet approved.
+- 2026-12-28, owner, in chat: "the rest of item, i agree with your sugegstions". Recorded as agreement to RI-1 to RI-6 and RI-8 to RI-10, with RI-5 as corrected. RI-7 was the item under discussion, so it is not counted. Not an instruction to move on.
+- 2026-12-28, owner, in chat: "Rule OK, move on". Approves RI-7 and the architecture draft, and moves to the specification. Carried forward: Part B (category accuracy, speed, tuning of numbers), hosting, no real-phone or screen-reader test, pawn promotion choice.
+- 2026-12-29, owner, in chat: answered the specification questions: practice is "a mix of older mistakes and similar puzzels" after new mistakes; Lichess repeats only after a fail; a missed checkmate while winning "seems a mistake"; backup "doesnt matter"; asked whether "work on this" is needed and why games stay after unlinking; the rest good. Not final approval.
+- 2026-12-29, owner, in chat: "8. remove it 9. unlining removes everyuthing". Not final approval.
+- 2026-12-29, owner, in chat: "1. ok do it 2. i wanna host it on coolify". Permission to download Stockfish 19 and run the test, and the hosting choice. Not recorded as final approval of the specification.
+- 2026-12-29, owner, in chat: gave their Lichess username for the test.
+- 2026-12-29, owner, in chat: "Add both types" (allowed a tactic or checkmate; lost a pawn).
+- 2026-12-29, owner, in chat: typed "/architect-phase": "Reopen architecture for Chess Journal to settle the tech stack only. Keep TypeScript, SQLite and Coolify as decided. Compare options for the web framework, database library and test tools, plus anything else missing., be aware that i need a mobile app". Does not approve the specification.
+- 2026-12-29, owner, in chat: asked why Hono and not Elysia. Compared in ADR-7; not decided.
+- 2026-12-29, owner, in chat: does not know server-side Node.js or Bun well and is unsure which to choose. Recommendation stays Node.js with Hono; not decided.
+- 2026-12-29, owner, in chat: "yes" to "Node.js with Hono, and the installable web app first?". Decided. Store release deferred.
+- 2026-12-29, owner, in chat: "there will be multiple users , tnat needs ologin, what about better auth for suthentication". This changes the approved scope (S1, FR-14). Better Auth recommended; reopening refinement recommended, waiting for the owner.
+- 2026-12-29, owner, in chat: "Yes, invited only" to reopening the requirements for multiple users, starting with invited people only.
+- 2026-12-29, owner, in chat, on sharing analysis: "teh analyses shodul eb async also". Added to BR-16 and AC-30. The other suggestions were not answered.
+- 2026-12-29, owner, in chat: "All six are OK". Approves revision 8. Not an instruction to move on.
+- 2026-12-29, owner, in chat: "im thinking user signup be with magic link, and no need for admin user". Drafted as revision 9; how people get in without an administrator is open.
+- 2026-12-29, owner, in chat: "no i pick 2 now, so some with magic link and the rest with invite, no allowed list". Users invite others. Confirmed afterwards with "yes": only the owner starts without an invitation, everyone else must be invited. The limits (10 accounts, short code, times) were not answered separately.
+- 2026-12-29, owner, in chat, on the short code in the sign-in email: "no need for this". Removed. Not an instruction to move on.
+- 2026-12-29, owner, in chat: "my prototype is not actually a prototype, is just design mockup", then "yes" to reopening the prototype phase for design A with real Lichess games, and "remove all the old prototypes, and keep the prototype presentable on the githubpages link". Not an instruction to leave refinement.
 
 ## Decisions and process notes
 
@@ -49,14 +71,15 @@
 - Part B not run: category accuracy (H1, AC-5) and analysis speed (H2, NFR-3). Needs the owner's games and permission to download Stockfish 19.
 - Should older mistakes drop out of the practice line? (now RI-1)
 - Not tested on a real phone or with a screen reader.
-- Pawn promotion does not ask which piece to choose.
-- Import confirmation (FR-18) is now shown in all three designs, with simulated data.
+- Resolved in round 6: pawn promotion now asks which piece, and import confirmation (FR-18) works with real players.
+- Bottleneck for architecture step 1: game analysis during first imports and with several users, not single games. Server speed is unmeasured. See "Finding: where time matters" in [prototype-evaluation.md](prototype-evaluation.md).
 
 ## Blocking questions
 
-- RI-1 to RI-10 in architecture.md
-- Where the app will be hosted
+- Tech stack: React with Vite, Drizzle, Vitest with Playwright, and the list of smaller choices in architecture.md
+- The owner's labels on 100 mistakes, for the type accuracy test
+- Where Coolify runs, and the server's size
 
 ## Next action
 
-Owner reviews the round 3 design. Architecture stays open until the owner says to move on.
+The owner tries the working prototype with their own games and gives feedback. Afterwards, refinement for multiple users is finished. Then the owner says to return to architecture and decides the rest of the tech stack. Afterwards the specification resumes: the owner labels mistakes for the accuracy test, reviews the draft and approves it or asks for changes. The phase ends only with the owner's explicit final approval.

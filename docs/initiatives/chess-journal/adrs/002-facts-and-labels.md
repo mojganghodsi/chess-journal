@@ -1,6 +1,6 @@
 # ADR-2: Keep engine facts separate from judgements
 
-- Status: proposed
+- Status: accepted 2026-12-28
 - Date: 2026-12-28
 - Related requirements: BR-2, BR-5, BR-11, AC-23, FR-13
 

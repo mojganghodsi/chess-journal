@@ -24,7 +24,7 @@ The Markdown command files are portable prompt contracts, not executable shell c
 | /discover | Evidence-grounded problem brief |
 | /refine | Approved product requirements |
 | /prototype | A design you chose from several, then built and tested |
-| /architect-phase | Technical design and ADRs |
+| /architect-phase | A technical solution you chose from complete proposals, detailed and checked |
 | /spec | Reviewed implementation-ready contract |
 
 Three permanent personas: product strategist, prototyping engineer, software architect. A fourth agent, the journalist, documents how you work in each initiative's process-journal.md; ask for it by name. Independent critics, Arena candidates and judges are temporary roles. See .claude/agents/ and .claude/commands/.
@@ -37,11 +37,13 @@ Every phase is a loop: the assistant does a round, shows you what changed and wh
 
 In the prototype phase you see three rough, clickable designs on one comparison page. You mix, replace or pick; only your pick becomes a working prototype. Technical questions, such as speed, are tested separately.
 
+In the architecture phase you first confirm the main processes and bottlenecks, then see two or three complete solutions, each with its own tech stack, compared against those processes. The one you pick is worked out part by part with trade-offs and edge cases, then every main process is run through it again.
+
 By moving on, you accept that phase's result:
 - Discover: the problem and target users.
 - Refine: the scope and requirements.
 - Prototype: the design you picked (or the reason prototyping is unnecessary).
-- Architect: the technical design.
+- Architect: the technical solution and tech stack you chose. Mention preferences or limits in any earlier phase and they are kept as constraints.
 - Spec: the last phase; it ends when you approve the final engineering contract.
 
 Any newly discovered uncertainty can reopen an earlier gate. Unapproved documents remain drafts.
