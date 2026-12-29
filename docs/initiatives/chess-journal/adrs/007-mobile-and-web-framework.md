@@ -1,6 +1,6 @@
 # ADR-7: One React app, wrapped for phones with Capacitor
 
-- Status: partly accepted 2026-12-29: installable web app first, Node.js with Hono. React with Vite is proposed; the Capacitor shell is deferred
+- Status: accepted by the owner 2026-12-29: installable web app first, Node.js with Hono, React with Vite. The Capacitor shell is deferred
 - Date: 2026-12-29
 - Related requirements: S2, NFR-4, NFR-5, FR-14, FR-17, RI-11, RI-12
 
@@ -22,7 +22,7 @@ Build the screens once with React and Vite, talking to a separate Hono API. Make
 
 | Framework | For | Against |
 | --- | --- | --- |
-| **React with Vite (proposed)** | Plain files for Capacitor; largest choice of help; closest to Expo if ever needed | More code than Svelte |
+| **React with Vite (accepted)** | Plain files for Capacitor; largest choice of help; closest to Expo if ever needed | More code than Svelte |
 | SvelteKit | Less code, small downloads | Fewer ready parts; no path to React Native |
 | Next.js | Popular, complete | Built around server-made pages, which a phone shell cannot use |
 

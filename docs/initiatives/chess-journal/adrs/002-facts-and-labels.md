@@ -1,6 +1,6 @@
 # ADR-2: Keep engine facts separate from judgements
 
-- Status: accepted 2026-12-28
+- Status: accepted 2026-12-28. Changed 2026-12-29: labels for new rules are prepared beside the old ones, then switched in one small save, instead of re-labelling everything in one transaction ([data design](../data-design.md))
 - Date: 2026-12-28
 - Related requirements: BR-2, BR-5, BR-11, AC-23, FR-13
 

@@ -1,6 +1,6 @@
 # ADR-8: Drizzle with better-sqlite3
 
-- Status: proposed
+- Status: accepted by the owner 2026-12-29. Since [ADR-11](011-journal-on-the-phone.md), only the journal service opens the database, not two processes. Use Drizzle 1.0 if it is final when building starts
 - Date: 2026-12-29
 - Related requirements: NFR-2, BR-7, BR-11, AC-21; invariants I-1 to I-12
 
@@ -16,7 +16,7 @@ Use better-sqlite3 as the driver and Drizzle for typed tables, queries and migra
 
 | Option | For | Against |
 | --- | --- | --- |
-| **Drizzle 0.45 (proposed)** | Tables defined once in TypeScript; generates SQL migrations; close to SQL | Not yet version 1.0, so updates may break things |
+| **Drizzle 0.45 (accepted)** | Tables defined once in TypeScript; generates SQL migrations; close to SQL | Not yet version 1.0, so updates may break things |
 | Kysely 0.29 | Very precise typed SQL | Also before 1.0; tables and migrations are written separately |
 | Prisma 8 | Mature, well documented | Own schema language; further from SQL, which the claims and trend queries need |
 

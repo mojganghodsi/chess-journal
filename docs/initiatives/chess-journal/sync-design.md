@@ -50,7 +50,7 @@ Sending always comes before fetching.
 | `GET /api/sync/labels?rules=7` | A complete label set for one rule version |
 | `GET /api/sync/puzzle-pack` | Theme puzzles for offline use |
 
-Each answer also carries the sync format version, the active rule version and the **journal ID** (see "After a restore"). The owner always comes from the session, never from the request. An action on a game that is not the user's is refused.
+Each answer also carries the sync format version, the active rule version and the **journal ID** (see "After a restore"). The owner comes from the session. Each request also carries the user's ID, and is refused if the two do not match (owner, 2026-12-29). An action on a game that is not the user's is refused.
 
 ## Conflicts and repeats
 

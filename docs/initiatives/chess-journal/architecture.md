@@ -1,6 +1,6 @@
 # Architecture
 
-Status: DRAFT, round 30, 2026-12-29. Step 1 (Understand, below) accepted by the owner on 2026-12-29. Step 2 accepted the same day. Step 3 ended with the owner choosing **proposal C** ([ADR-11](adrs/011-journal-on-the-phone.md)). **Now in step 4 of 5: Go into detail**, between parts 3 and 4. Part 1, [syncing](sync-design.md), part 2, analysis, and part 3, [queue and engine workers](queue-design.md), are accepted. See [architecture-proposals.md](architecture-proposals.md).
+Status: DRAFT, round 34, 2026-12-29. Step 1 (Understand, below) accepted by the owner on 2026-12-29. Step 2 accepted the same day. Step 3 ended with the owner choosing **proposal C** ([ADR-11](adrs/011-journal-on-the-phone.md)). **Now in step 4 of 5: Go into detail**, paused by the owner after part 4 ([summary](architecture-status.md)). Part 1, [syncing](sync-design.md), part 2, analysis, part 3, [queue and engine workers](queue-design.md), and part 4, [data](data-design.md), are accepted. See [architecture-proposals.md](architecture-proposals.md).
 
 Inputs: [requirements.md](requirements.md), [design-decision.md](design-decision.md) (design A). The earlier one-player design is kept in [architecture-round-3.md](architecture-round-3.md) and was proposal A in step 2.
 
@@ -147,7 +147,7 @@ If Q1 is "anyone who signs up", more is needed: proof that a player owns a linke
 | 1. [Syncing](sync-design.md) | Accepted by the owner, 2026-12-29 |
 | 2. Analysis: speed test, two passes, categories, re-analysis after an engine change | [Speed test](analysis-speed-test.md) run and medium accepted 2026-12-29. [Categories](mistake-categories.md) accepted 2026-12-29. [Accuracy test](category-accuracy-test.md) on 50 mistakes: checked by two other LLMs on 2026-12-29 (38 and 31 of 50 the same as the app), not yet by a person (open risk). **Part finished:** [engine change](engine-change.md) accepted 2026-12-29 |
 | 3. [Queue and engine workers](queue-design.md): fair turns, late results | Accepted by the owner, 2026-12-29 |
-| 4. Data model and separation between users | Not started. Also the choices left from the tech stack round: React with Vite ([ADR-7](adrs/007-mobile-and-web-framework.md)), Drizzle ([ADR-8](adrs/008-data-access.md)), Vitest and Playwright, all proposed |
+| 4. [Data model and separation between users](data-design.md), with the remaining tool choices | Accepted by the owner, 2026-12-29 ([ADR-12](adrs/012-user-separation.md)) |
 | 5. Accounts, invitations and recovery | Not started. Decided 2026-12-29: the owner has access first, and every user can invite others. People sign in by emailed link, without passwords, so an email-sending service is needed. Open: see "For part 5" below |
 | 6. Imports and platform limits | Not started |
 | 7. Progress and practice rules, with RI-1 to RI-10 (all agreed by the owner on 2026-12-28; to be checked against several users and the phone copy). Also the 40% limit for "Other" (AC-5): 42% in the 50-mistake sample | Not started |
