@@ -18,3 +18,14 @@ flowchart TD
 ```
 
 The commands in this repository cover the steps up to Specification.
+
+## Skills each command uses
+
+| Command | Skills it uses |
+| --- | --- |
+| `/product` | None of its own; it uses the skills of whichever phase it runs |
+| `/discover` | `interview-me` |
+| `/refine` | `experience-first`, `doubt-driven-development` |
+| `/prototype` | `experience-first` |
+| `/architect-phase` | `architect`, `model-the-domain`, `api-and-interface-design`, `documentation-and-adrs`, and `doubt-driven-development` (only when needed) |
+| `/spec` | `doubt-driven-development`, `documentation-and-adrs` |
