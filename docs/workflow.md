@@ -1,6 +1,6 @@
 # Workflow
 
-From requirements to shipping. A defect found in verification or in manual testing and review goes back to implementation.
+From requirements to shipping. A defect found in verification or in manual testing and review goes back to specification.
 
 ```mermaid
 flowchart TD
@@ -9,11 +9,11 @@ flowchart TD
   A --> S[Specification]
   S --> I[Implementation]
   I --> V[Verification]
-  V -->|Defect| I
+  V -->|Defect| S
   V --> H[PR handover]
   H --> D[Documentation]
   D --> M[Manual testing and review]
-  M -->|Defect| I
+  M -->|Defect| S
   M -->|Approved| Ship[Ship]
 ```
 
