@@ -33,6 +33,8 @@ Three permanent personas: product strategist, prototyping engineer, software arc
 Twelve standalone, adapted skills inspired by Addy Osmani's agent-skills and Cursor's Pstack, six command contracts, three personas, a journalist agent with its session-log script, reusable templates, a sample initiative layout and evaluation cases. These are concise original adaptations, not verbatim upstream installations; see SOURCES.md for identifiable upstream files. Skills not in use yet are kept in .claude/skills/later/; to use one, move its folder back to .claude/skills/ and add its name to the Routing line of the command that needs it. No third-party model names or external tools are assumed. No production code is generated or shipped by this package.
 
 ## How phases work
+The full path from requirements to shipping is drawn in [docs/workflow.md](docs/workflow.md).
+
 Every phase is a loop: the assistant does a round, shows you what changed and what is open, and waits. Whatever you reply is treated as feedback on that phase. It moves on only when you say so, for example "let's move on to prototype", or when you type the next command. The full rule is "Phase loop" in AGENTS.md.
 
 In the prototype phase you see three rough, clickable designs on one comparison page. You mix, replace or pick; only your pick becomes a working prototype. Technical questions, such as speed, are tested separately.
